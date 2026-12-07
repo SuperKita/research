@@ -34,7 +34,7 @@ ARXIV_ID_EXTRACT_RE = re.compile(r"arXiv:((?:\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2}
 SUBJECT_CODE_RE = re.compile(r"\(([a-z-]+(?:\.[A-Z]{2})?)\)")
 VERSION_RE = re.compile(r"^(.*?)(v\d+)$")
 DATE_TEXT_RE = re.compile(
-    r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),\s+(\d{1,2}\s+[A-Za-z]{3}\s+\d{4})"
+    r"(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?),\s+(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})"
 )
 
 USER_AGENT = "Antigravity-ArXiv-HEP-Helper/1.0 (+https://arxiv.org/help/api)"
@@ -258,7 +258,7 @@ class ArxivListingParser(HTMLParser):
                 self._current_date_raw = h3_text
             if "new submission" in low:
                 self._current_bucket = "new"
-            elif "cross-list" in low or "cross list" in low:
+            elif "cross-list" in low or "cross list" in low or "cross submission" in low:
                 self._current_bucket = "cross"
             elif "replacement" in low:
                 self._current_bucket = "replace"

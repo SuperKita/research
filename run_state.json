@@ -4,36 +4,68 @@
   "automation_id": "daily-arxiv-hep-ideas",
   "display_name": "arXiv HEP 每日选题助手",
   "schedule": "CRON_TZ=Asia/Shanghai 0 9 * * *",
-  "last_run_at": null,
-  "last_run_status": "initialized",
-  "last_fully_covered_announcement_date": null,
+  "last_run_at": "2026-12-07T21:00:46+08:00",
+  "last_run_status": "ok",
+  "last_fully_covered_announcement_date": "2026-12-07",
   "backfill_pending": false,
   "categories": {
     "hep-ph": {
-      "last_fully_covered_announcement_date": null,
-      "last_listing_counts": null
+      "last_fully_covered_announcement_date": "2026-12-07",
+      "last_listing_counts": {
+        "new": 29,
+        "cross": 11,
+        "replace": 30,
+        "total": 70
+      }
     },
     "hep-ex": {
-      "last_fully_covered_announcement_date": null,
-      "last_listing_counts": null
+      "last_fully_covered_announcement_date": "2026-12-07",
+      "last_listing_counts": {
+        "new": 6,
+        "cross": 11,
+        "replace": 5,
+        "total": 22
+      }
     },
     "hep-th": {
-      "last_fully_covered_announcement_date": null,
-      "last_listing_counts": null
+      "last_fully_covered_announcement_date": "2026-12-07",
+      "last_listing_counts": {
+        "new": 40,
+        "cross": 21,
+        "replace": 26,
+        "total": 87
+      }
     },
     "hep-lat": {
-      "last_fully_covered_announcement_date": null,
-      "last_listing_counts": null
+      "last_fully_covered_announcement_date": "2026-12-07",
+      "last_listing_counts": {
+        "new": 4,
+        "cross": 2,
+        "replace": 4,
+        "total": 10
+      }
     }
   },
-  "next_idea_number": 1,
-  "candidate_ids": [],
+  "next_idea_number": 3,
+  "candidate_ids": [
+    "IDEA-001",
+    "IDEA-002"
+  ],
   "legacy_dedup_ids": [
     "2610.11088",
     "2610.11335",
     "2509.17718"
   ],
-  "reviewed_ids": [],
+  "reviewed_ids": [
+    "2612.07879",
+    "2612.07755",
+    "2612.07366",
+    "2612.06401",
+    "2612.07970",
+    "2612.07685",
+    "2612.06831",
+    "2612.06796"
+  ],
   "unresolved_access_issues": [],
-  "notes": "Initialized standalone Antigravity tracking workspace. E:/IDEA追踪 and original research folders remain untouched."
+  "notes": "Initialized standalone Antigravity tracking workspace. E:/IDEA追踪 and original research folders remain untouched. First end-to-end verified run completed on 2026-12-07 (Asia/Shanghai) with scripts/fetch_arxiv.py parser fixes for full-name listing dates and Cross submissions headings."
 }
