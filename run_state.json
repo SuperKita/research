@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "timezone": "Asia/Shanghai",
+  "automation_id": "daily-arxiv-hep-ideas",
+  "display_name": "arXiv HEP 每日选题助手",
+  "schedule": "CRON_TZ=Asia/Shanghai 0 9 * * *",
+  "last_run_at": null,
+  "last_run_status": "initialized",
+  "last_fully_covered_announcement_date": null,
+  "backfill_pending": false,
+  "categories": {
+    "hep-ph": {
+      "last_fully_covered_announcement_date": null,
+      "last_listing_counts": null
+    },
+    "hep-ex": {
+      "last_fully_covered_announcement_date": null,
+      "last_listing_counts": null
+    },
+    "hep-th": {
+      "last_fully_covered_announcement_date": null,
+      "last_listing_counts": null
+    },
+    "hep-lat": {
+      "last_fully_covered_announcement_date": null,
+      "last_listing_counts": null
+    }
+  },
+  "next_idea_number": 1,
+  "candidate_ids": [],
+  "legacy_dedup_ids": [
+    "2610.11088",
+    "2610.11335",
+    "2509.17718"
+  ],
+  "reviewed_ids": [],
+  "unresolved_access_issues": [],
+  "notes": "Initialized standalone Antigravity tracking workspace. E:/IDEA追踪 and original research folders remain untouched."
+}
