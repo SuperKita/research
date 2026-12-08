@@ -4,52 +4,54 @@
   "automation_id": "daily-arxiv-hep-ideas",
   "display_name": "arXiv HEP 每日选题助手",
   "schedule": "CRON_TZ=Asia/Shanghai 0 9 * * *",
-  "last_run_at": "2026-12-07T21:00:46+08:00",
+  "last_run_at": "2026-12-08T22:19:38+08:00",
   "last_run_status": "ok",
-  "last_fully_covered_announcement_date": "2026-12-07",
+  "last_fully_covered_announcement_date": "2026-12-08",
   "backfill_pending": false,
   "categories": {
     "hep-ph": {
-      "last_fully_covered_announcement_date": "2026-12-07",
+      "last_fully_covered_announcement_date": "2026-12-08",
       "last_listing_counts": {
-        "new": 29,
-        "cross": 11,
-        "replace": 30,
-        "total": 70
+        "new": 59,
+        "cross": 15,
+        "replace": 42,
+        "total": 116
       }
     },
     "hep-ex": {
-      "last_fully_covered_announcement_date": "2026-12-07",
+      "last_fully_covered_announcement_date": "2026-12-08",
       "last_listing_counts": {
-        "new": 6,
-        "cross": 11,
-        "replace": 5,
-        "total": 22
+        "new": 11,
+        "cross": 22,
+        "replace": 19,
+        "total": 52
       }
     },
     "hep-th": {
-      "last_fully_covered_announcement_date": "2026-12-07",
+      "last_fully_covered_announcement_date": "2026-12-08",
       "last_listing_counts": {
-        "new": 40,
-        "cross": 21,
-        "replace": 26,
-        "total": 87
+        "new": 33,
+        "cross": 42,
+        "replace": 60,
+        "total": 135
       }
     },
     "hep-lat": {
-      "last_fully_covered_announcement_date": "2026-12-07",
+      "last_fully_covered_announcement_date": "2026-12-08",
       "last_listing_counts": {
-        "new": 4,
-        "cross": 2,
-        "replace": 4,
-        "total": 10
+        "new": 3,
+        "cross": 7,
+        "replace": 9,
+        "total": 19
       }
     }
   },
-  "next_idea_number": 3,
+  "next_idea_number": 5,
   "candidate_ids": [
     "IDEA-001",
-    "IDEA-002"
+    "IDEA-002",
+    "IDEA-003",
+    "IDEA-004"
   ],
   "legacy_dedup_ids": [
     "2610.11088",
@@ -64,8 +66,18 @@
     "2612.07970",
     "2612.07685",
     "2612.06831",
-    "2612.06796"
+    "2612.06796",
+    "2612.08328",
+    "2612.09099",
+    "2612.11475",
+    "2612.11394",
+    "2612.11444",
+    "2612.11206",
+    "2612.08210",
+    "2612.10020",
+    "2612.09413",
+    "2609.08470"
   ],
   "unresolved_access_issues": [],
-  "notes": "Initialized standalone Antigravity tracking workspace. E:/IDEA追踪 and original research folders remain untouched. First end-to-end verified run completed on 2026-12-07 (Asia/Shanghai) with scripts/fetch_arxiv.py parser fixes for full-name listing dates and Cross submissions headings."
+  "notes": "Initialized standalone Antigravity tracking workspace. E:/IDEA追踪 and original research folders remain untouched. First end-to-end verified run completed on 2026-12-07 (Asia/Shanghai) with scripts/fetch_arxiv.py parser fixes for full-name listing dates and Cross submissions headings. 2026-12-08 (Asia/Shanghai) run covered 257 unique entries across hep-ph/hep-ex/hep-th/hep-lat and added IDEA-003 and IDEA-004."
 }

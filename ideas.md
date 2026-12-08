@@ -40,3 +40,31 @@
 - **工具映射与边界**：`FeynRules`（替代物理基 UFO）+ `MadGraph+Pythia8+Delphes` + `XGBoost`/2D 轮廓似然（对比 1D $m_{\Phi\Phi}$ 基线）；`micrOMEGAs` 不适用。工具不能自动解决：理论与实验边界预筛（`2HDMC`/`HiggsTools`）、一/两圈三线性辐射修正与 NLO QCD 误差、LHC 圈图 $gg\to \Phi\Phi$ 与缪子对撞机 BIB 精细建模。
 - **否证条件与最小验证**：若第 1 周扫描显示各可行对撞机下 $\lambda_5=-3$ 与 $0$ 的轮廓检验均 $<2\sigma$，或一圈理论修正导致不可解耦的 $\Delta\lambda_5$ 简并，则降级或放弃。详见 [daily/2026-12-07.md](daily/2026-12-07.md)。
 
+### `IDEA-003`：压缩倒置 Type-I C2HDM 中与 $h_{125}$ 重叠的近简并中性标量在 $\tau^+\tau^-$ CP 观测量上的退化畸变、HL-LHC 多通道诊断与 FCC-ee 反冲分辨
+
+- **状态**：`待最小验证` | **首次记录**：`2026-12-08` | **类型**：`独立新课题` | **优先级**：`高`
+- **去重键**：`inverted-c2hdm-near-degenerate-h125-tautau-cp-depolarization-lhc-fccee`
+- **来源论文**：[Large CP violation and ultraviolet consistency in the inverted Type-I complex two-Higgs-doublet model](https://arxiv.org/abs/2612.08328)（`arXiv:2612.08328v1`，Dongjoo Kim, Seongbin Park, Jeonghyeon Song；公告日 `2026-12-08`；全文状态：`HTML 全文已精读`）
+- **核心物理问题**：
+  - *问题*：在倒置 Type-I C2HDM 大规范 CP 破缺压缩区（$\xi_V>0.1$，$M_{H_n}\simeq 120$–$130\,\mathrm{GeV}$，$|\alpha_\tau^{H_n}|\gtrsim 40^\circ$），(i) 在 HL-LHC 能否通过 $\tau^+\tau^-$ 衰变面角分布的调制深度阻尼（去极化因子 $D<1$）、ggF 与 VBF 通道间 $(\alpha_{\mathrm{eff}}, D)$ 张力及 $m_{\tau\tau}$ 分窗相移区分单态 CP 混合 $h_{125}$ 与多标量叠加态；(ii) 在 FCC-ee $\sqrt{s}=240\,\mathrm{GeV}$ 能否借助 $c^2(H_nVV)>0.015$ 下界通过 $Z H_n(\to\tau^+\tau^-)$ 反冲质量直接分辨 $H_n$ 并无偏测定 $\alpha_\tau^{H_n}$？
+  - *原文事实*：`2612.08328v1` 扫描倒置 Type-I C2HDM（$H_2=h_{125}$ 或 $H_3=h_{125}$），要求 $\xi_V>0.1$ 将整个 BSM 标量谱压至 $\lesssim 185\,\mathrm{GeV}$ 并强制 $0.015<c^2(H_n VV)\le 0.19$；$|\alpha_\tau^{H_n}|\gtrsim 40^\circ$ 的点聚集在 $120$–$130\,\mathrm{GeV}$ 且总宽 $\lesssim 80\,\mathrm{MeV}$，14 TeV LHC $\sigma(gg\to H_n)\times\mathrm{BR}(\tau\tau)\simeq 0.1$–$1\,\mathrm{pb}$（$\mathrm{VBF}\in[0.0829,0.913]\,\mathrm{pb}$）。原文在 Sec. VII.2 留待后续研究 LHC 非相干重叠对表观 CP 角的偏移，未讨论去极化阻尼、ggF vs VBF 张力或 FCC-ee 反冲分辨。
+  - *自主物理推断*：窄宽多态非相干叠加满足 $\sum_i w_i \cos(\varphi^*_{\mathrm{CP}}-2\alpha_i)=A_{\mathrm{eff}}\cos(\varphi^*_{\mathrm{CP}}-2\alpha_{\mathrm{eff}})$，必伴随调制深度阻尼 $D\equiv A_{\mathrm{eff}}/\sum w_i < 1$，且 ggF 与 VBF 的相对混合权重不同；FCC-ee $240\,\mathrm{GeV}$（$10.8\,\mathrm{ab}^{-1}$）下由 $c^2(H_nVV)\in[0.015,0.19]$ 估算可产生 $\sim 2.1\times 10^3$–$2.7\times 10^4$ 个 $ZH_n(\to\tau\tau)$ 事例（参考 `2602.06635` 粗估 $c^2\sim 0.10$ 处 $\Delta\alpha_\tau^{H_n}\sim 8^\circ$）。
+  - *待验证假设*：(a) 纳入 HL-LHC $Z\to\tau\tau$/假 $\tau$ 本底后，去极化与 ggF-vs-VBF 差异能否达 $>2$–$3\sigma$；(b) 现有 Run-2 $\alpha_\tau^{h_{125}}$（`2212.05833`, `2110.04836`）对扫描样本的先行限制；(c) FCC-ee $|M_{H_n}-125|\sim 1$–$5\,\mathrm{GeV}$ 扣除 $h_{125}$ 尾与 $ZZ$ 本底后的真实测量精度。
+- **有限查新与差异**：arXiv/INSPIRE 检索比对 `2512.17002`（正序）、`2601.15227`（ML eEDM）、`2602.06635`（FCC-ee 单态 $h_{125}\to\tau\tau$）、`2611.05685`（95 GeV C2HDMS）、`2507.05942`（VBF/$VH$ 衰变至 $Zh_{125}$）与 `1705.05757`（MSSM 相干传播子干涉），确认去极化深度+分产生道诊断+FCC-ee 反冲解混均未被研究（*注：未查到重复不等于证明原创；且原作者已预告 HL-LHC 非相干重叠研究，需警惕抢发风险*）。与用户 ALP FCC-ee 及隐藏 $\mathrm{SU}(2)_D$ 五重态工作完全正交。
+- **工具映射与边界**：`FeynRules`（倒置 Type-I C2HDM UFO）+ `MadGraph+MadSpin/TauSpinner+Pythia8+Delphes`（HL-LHC 与 FCC-ee `IDEA` 卡）+ 极化角 ML/2D $(m_{\tau\tau}/m_{\mathrm{recoil}},\varphi^*_{\mathrm{CP}})$ 轮廓似然（对比 1D 余弦基线）；`micrOMEGAs` 不适用。工具不能自动解决：默认 `Pythia8` 不保留 CP 混合 $\tau$ 横向自旋关联（须用 `MadSpin`/`TauSpinner`）、eEDM/RGE/`HiggsTools` 预筛、极近简并区混合传播子干涉（`1610.06193`）及 `Delphes` $\pi^0$ 角分辨近似。
+- **否证条件与最小验证**：若 HL-LHC 纳入 $Z\to\tau\tau$ 后 $(\alpha_{\mathrm{eff}},D)$ 区分 $<2\sigma$，则放弃 HL-LHC 诊断子线；若 FCC-ee `IDEA` 卡在 $c^2=0.10, |\Delta M|=3\,\mathrm{GeV}, |\alpha_\tau^{H_n}|=45^\circ$ 基准点上 $\Delta\alpha_\tau^{H_n}>25^\circ$，则整体停止。详见 [daily/2026-12-08.md](daily/2026-12-08.md)。
+
+### `IDEA-004`：前向质子双标记超外围光-光散射（$pp \to p\,\gamma\gamma\,p$）中利用线偏振光子方位角关联打破四光子反常耦合 $(\zeta_1,\zeta_2)$ 的椭圆退化
+
+- **状态**：`待最小验证` | **首次记录**：`2026-12-08` | **类型**：`独立新课题` | **优先级**：`中`
+- **去重键**：`upc-double-tagged-proton-polarized-lbl-aqgc-zeta1-zeta2-degeneracy`
+- **来源论文**：[Bounds on anomalous neutral quartic gauge couplings via light-by-light scattering in ultraperipheral p-p, p-Pb, and Pb-Pb collisions at the LHC and FCC-hh](https://arxiv.org/abs/2612.09099)（`arXiv:2612.09099v1`，M. Tekin, A. Senol, H. Denizli, M. Köksal, D. d'Enterria；公告日 `2026-12-08`；全文状态：`HTML 全文已精读`）
+- **核心物理问题**：
+  - *问题*：在 HL-LHC 与 FCC-hh 的双标记前向质子 $pp\to p\,\gamma\gamma\,p$ 中，利用弹性反冲质子固定的光子线偏振轴与双质子方位角差 $\Delta\phi_{pp}$ 及 $(p_{T,p_1}, p_{T,p_2}, \Delta\phi_{pp}, \cos\theta^*, m_{\gamma\gamma})$ 事件级推断，能否打破非偏振光-光散射在 dim-8 $(\zeta_1,\zeta_2)$ 平面的严格椭圆退化，区分纯标量、纯赝标量、Born-Infeld 与费米子/标量 QED 圈 UV 完成并检验 CP 奇算符 $(F^2)(F\tilde F)$？
+  - *原文事实*：`2612.09099v1` 用非偏振 `gamma-UPC + MG5_aMC + Delphes` 给出最灵敏 p-p 95% CL 限（HL-LHC $6\,\mathrm{ab}^{-1}$：$|\zeta_1|<1.43\times 10^{-3}, |\zeta_2|<2.99\times 10^{-3}\,\mathrm{TeV}^{-4}$；FCC-hh $30\,\mathrm{ab}^{-1}$：$2.71\times 10^{-6}/5.64\times 10^{-6}\,\mathrm{TeV}^{-4}$），其非偏振截面 Eq. (3) 中 $(48\zeta_1^2+40\zeta_1\zeta_2+11\zeta_2^2)$ 与运动学完全因子化，使形状无区分力、轮廓恒为倾斜椭圆。原文未使用线偏振、$\Delta\phi_{pp}$ 或 CP 奇算符。
+  - *自主物理推断*：在正定性基 $(c_S,c_P)=(\zeta_1+\frac{1}{2}\zeta_2,\frac{1}{4}\zeta_2)$ 下，非偏振截面关于 $c_S\leftrightarrow c_P$ 对称；而树级极化振幅验算显示线偏振态产生强 $\cos(2\Delta\phi_{pp})$ 调制（$|\cos\theta^*|<0.8$ 窗口：$c_S=1,c_P=0$ 得 $A_2=+0.827$，Born-Infeld $c_S=c_P$ 得 $0.000$，Dirac QED $4:7$ 得 $-0.589$，$c_S=0,c_P=1$ 得 $-0.827$），辅以 $\cos(2\phi_{p_1}+2\phi_{p_2}-4\phi_\gamma)$（$\propto (c_S+c_P)^2$）及 $\sin(2\Delta\phi_{pp})$ 可彻底打破椭圆退化。
+  - *待验证假设*：(a) HL-LHC 低 $\beta^*$ 光学下 CMS-TOTEM PPS / ATLAS AFP 对质子 $(p_x,p_y)$ 的真实分辨率（束流发散、色散混叠与堆叠偶然符合稀释）后是否仍保留足够 $|A_2^{\mathrm{obs}}|$；(b) $N_S\sim 20$–$100$ 发现区统计下多变量事件权重相比全局矩的真实区分度。
+- **有限查新与差异**：arXiv/INSPIRE 检索比对 `2608.05034v2`（仅研究 $2\to 1$ 共振自旋-0 态 $\gamma\gamma\to a$）、`2410.13781v2`（重离子 Pb-Pb SM LbL $\cos 2\phi$）、`1701.07375v3`（低能纯理论极化振幅）、`2211.05795`（正定性界）与 `2311.02725v2`（CMS+TOTEM 13 TeV 搜索），未发现针对双标记质子 dim-8 LbL $(\zeta_1,\zeta_2)$ 退化破解的同类工作（注：未查到重复不等于证明原创）；与用户已有工作完全正交。
+- **工具映射与边界**：`FeynRules`（$(\zeta_1,\zeta_2,\zeta_{\mathrm{CP}})$ UFO）+ `MadGraph`（振幅与非偏振对账）+ `Delphes`（中心光子接收度）+ Python 弹性双质子光子密度矩阵/软存活偏振产生器 + `XGBoost`/无分箱似然（对比不加权 $\langle\cos 2\Delta\phi_{pp}\rangle$ 基线）；`micrOMEGAs` 不适用。工具不能自动解决：`gamma-UPC+MG5` 各向同性 $k_T$-smearing 会抹除线偏振、标准 `Delphes` 无 Roman Pot 磁光学传输矩阵、$S^2(b_\perp)$ 与堆叠偶然符合稀释须独立建模、高能区 EFT 幺正性截断须手工校验。
+- **否证条件与最小验证**：若公开 HL-LHC PPS/AFP 光学分辨率导致 $|A_2^{\mathrm{obs}}|<0.15$ 使 $N_S=50$ 下仍 $<2\sigma$，则 HL-LHC 路线被否证；若多变量 ML 相对不加权矩提升 $<15\%$，则放弃 ML 复杂化直接采用无分箱解析似然或降级。详见 [daily/2026-12-08.md](daily/2026-12-08.md)。
+
