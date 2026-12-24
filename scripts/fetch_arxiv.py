@@ -14,6 +14,8 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -914,6 +916,232 @@ def cmd_filter_cache(args: argparse.Namespace) -> int:
     return 0
 
 
+def _run_cmd(cmd: list[str], cwd: Path = BASE_DIR, text: bool = True, timeout: int = 60) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        cmd,
+        cwd=str(cwd),
+        shell=False,
+        capture_output=True,
+        text=text,
+        encoding="utf-8" if text else None,
+        errors="replace" if text else None,
+        timeout=timeout,
+    )
+
+
+def _parse_iso_utc(raw: str) -> dt.datetime | None:
+    if not raw:
+        return None
+    try:
+        parsed = dt.datetime.fromisoformat(raw.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=dt.timezone.utc)
+    return parsed.astimezone(dt.timezone.utc)
+
+
+def _dispatch_and_wait_workflow(workflow_file: str, fields: dict[str, str], timeout_sec: int = 180) -> dict:
+    gh_bin = shutil.which("gh")
+    if not gh_bin:
+        raise RuntimeError("`gh` CLI not found in PATH; cannot dispatch GitHub Actions workflow.")
+
+    dispatch_time = dt.datetime.now(dt.timezone.utc) - dt.timedelta(seconds=5)
+    dispatch_cmd = [gh_bin, "workflow", "run", workflow_file, "--ref", "main"]
+    for key, val in fields.items():
+        if val is not None and str(val) != "":
+            dispatch_cmd.extend(["-f", f"{key}={val}"])
+
+    proc = _run_cmd(dispatch_cmd, timeout=60)
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout or f"exit code {proc.returncode}").strip()
+        raise RuntimeError(f"Failed to dispatch {workflow_file}: {detail}")
+
+    run_info: dict | None = None
+    find_deadline = time.monotonic() + 45.0
+    while time.monotonic() < find_deadline:
+        list_proc = _run_cmd(
+            [
+                gh_bin,
+                "run",
+                "list",
+                "--workflow",
+                workflow_file,
+                "--event",
+                "workflow_dispatch",
+                "--limit",
+                "5",
+                "--json",
+                "databaseId,status,conclusion,createdAt,url",
+            ],
+            timeout=30,
+        )
+        if list_proc.returncode == 0 and list_proc.stdout.strip():
+            try:
+                runs = json.loads(list_proc.stdout)
+            except json.JSONDecodeError:
+                runs = []
+            candidates = []
+            for r in runs:
+                created = _parse_iso_utc(str(r.get("createdAt", "")))
+                if created is not None and created >= dispatch_time:
+                    candidates.append((created, r))
+            if candidates:
+                candidates.sort(key=lambda pair: pair[0], reverse=True)
+                run_info = candidates[0][1]
+                break
+        time.sleep(4.0)
+
+    if run_info is None:
+        raise RuntimeError(f"Dispatched {workflow_file}, but no matching workflow_dispatch run appeared within 45s.")
+
+    run_id = str(run_info.get("databaseId", ""))
+    if not run_id:
+        raise RuntimeError(f"Dispatched {workflow_file}, but run databaseId was missing: {run_info}")
+
+    poll_deadline = time.monotonic() + float(timeout_sec)
+    latest = run_info
+    while True:
+        view_proc = _run_cmd(
+            [gh_bin, "run", "view", run_id, "--json", "databaseId,status,conclusion,url"],
+            timeout=30,
+        )
+        if view_proc.returncode == 0 and view_proc.stdout.strip():
+            try:
+                latest = json.loads(view_proc.stdout)
+            except json.JSONDecodeError:
+                pass
+        if latest.get("status") == "completed":
+            break
+        if time.monotonic() >= poll_deadline:
+            raise RuntimeError(
+                f"Timed out waiting for {workflow_file} run {run_id} after {timeout_sec}s: {latest.get('url', '')}"
+            )
+        time.sleep(5.0)
+
+    conclusion = latest.get("conclusion")
+    if conclusion != "success":
+        raise RuntimeError(
+            f"Workflow {workflow_file} failed with conclusion={conclusion}: {latest.get('url', '')}"
+        )
+    return latest
+
+
+def _extract_branch_json_files(
+    branch: str, out_dir: Path, filenames: list[str] | None = None
+) -> list[str]:
+    fetch_proc = _run_cmd(
+        ["git", "fetch", "origin", f"+refs/heads/{branch}:refs/remotes/origin/{branch}", "--depth=1"],
+        timeout=60,
+    )
+    if fetch_proc.returncode != 0:
+        detail = (fetch_proc.stderr or fetch_proc.stdout or f"exit code {fetch_proc.returncode}").strip()
+        raise RuntimeError(f"Failed to fetch origin/{branch}: {detail}")
+
+    if filenames is None:
+        tree_proc = _run_cmd(["git", "ls-tree", "-r", "--name-only", f"origin/{branch}"], timeout=30)
+        if tree_proc.returncode != 0:
+            detail = (tree_proc.stderr or tree_proc.stdout or f"exit code {tree_proc.returncode}").strip()
+            raise RuntimeError(f"Failed to list files on origin/{branch}: {detail}")
+        target_names = [
+            name.strip()
+            for name in tree_proc.stdout.splitlines()
+            if name.strip()
+            and "/" not in name.strip()
+            and ".." not in name.strip()
+            and not name.strip().startswith(".")
+            and name.strip().endswith(".json")
+        ]
+    else:
+        target_names = list(filenames)
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    extracted: list[str] = []
+    for fname in target_names:
+        if "/" in fname or ".." in fname or fname.startswith("."):
+            raise ValueError(f"Refusing unsafe filename from branch {branch}: {fname!r}")
+        show_proc = _run_cmd(["git", "show", f"origin/{branch}:{fname}"], text=False, timeout=30)
+        if show_proc.returncode != 0:
+            continue
+        dest = out_dir / fname
+        dest.write_bytes(show_proc.stdout)
+        extracted.append(dest.as_posix())
+    return extracted
+
+
+def cmd_sync_feed(args: argparse.Namespace) -> int:
+    run_info: dict | None = None
+    if args.refresh:
+        run_info = _dispatch_and_wait_workflow(
+            "arxiv-feed.yml", {"days": str(args.days)}, timeout_sec=args.timeout
+        )
+
+    out_dir = Path(args.out_dir)
+    extracted = _extract_branch_json_files(
+        "arxiv-feed", out_dir, ["latest_new.json", "latest_recent.json", "manifest.json"]
+    )
+    new_path = out_dir / "latest_new.json"
+    if not new_path.exists():
+        raise RuntimeError(f"latest_new.json was not found on origin/arxiv-feed (extracted: {extracted})")
+
+    manifest_path = out_dir / "manifest.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    else:
+        new_data = json.loads(new_path.read_text(encoding="utf-8"))
+        manifest = {
+            "fetched_at_utc": new_data.get("fetched_at"),
+            "new_per_category": new_data.get("per_category", {}),
+            "new_unique_count": new_data.get("unique_count", 0),
+            "new_errors": new_data.get("errors", []),
+        }
+
+    summary = {
+        "source": "origin/arxiv-feed",
+        "out_dir": out_dir.as_posix(),
+        "refreshed": bool(args.refresh),
+        "workflow_run": run_info,
+        "extracted_files": extracted,
+        "manifest": manifest,
+    }
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_remote_query(args: argparse.Namespace) -> int:
+    if not (args.paper_ids.strip() or args.search.strip() or args.inspire.strip()):
+        raise ValueError("Provide at least one of --paper-ids, --search, or --inspire.")
+
+    fields = {
+        "paper_ids": args.paper_ids.strip(),
+        "search_query": args.search.strip(),
+        "inspire_query": args.inspire.strip(),
+        "max_chars": str(args.max_chars),
+        "max_results": str(args.max_results),
+    }
+    run_info = _dispatch_and_wait_workflow("arxiv-query.yml", fields, timeout_sec=args.timeout)
+
+    out_dir = Path(args.out_dir)
+    extracted = _extract_branch_json_files("arxiv-queries", out_dir, filenames=None)
+
+    manifest_path = out_dir / "query_manifest.json"
+    manifest: dict | None = None
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    summary = {
+        "source": "origin/arxiv-queries",
+        "out_dir": out_dir.as_posix(),
+        "workflow_run": run_info,
+        "extracted_files": extracted,
+        "manifest": manifest,
+    }
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    if manifest is None:
+        raise RuntimeError(f"query_manifest.json was not found on origin/arxiv-queries (extracted: {extracted})")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="arXiv & INSPIRE-HEP fetcher for arxiv-hep-idea")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -964,6 +1192,23 @@ def build_parser() -> argparse.ArgumentParser:
     p_flt.add_argument("--limit", type=int, default=40)
     p_flt.add_argument("--brief", action="store_true")
     p_flt.set_defaults(func=cmd_filter_cache)
+
+    p_sync = sub.add_parser("sync-feed", help="Sync cached arXiv feed JSONs from origin/arxiv-feed branch")
+    p_sync.add_argument("--out-dir", default="cache")
+    p_sync.add_argument("--refresh", action="store_true")
+    p_sync.add_argument("--days", type=int, default=5)
+    p_sync.add_argument("--timeout", type=int, default=180)
+    p_sync.set_defaults(func=cmd_sync_feed)
+
+    p_rq = sub.add_parser("remote-query", help="Run on-demand paper/search/inspire queries via GitHub Actions")
+    p_rq.add_argument("--paper-ids", default="")
+    p_rq.add_argument("--search", default="")
+    p_rq.add_argument("--inspire", default="")
+    p_rq.add_argument("--max-chars", type=int, default=30000)
+    p_rq.add_argument("--max-results", type=int, default=15)
+    p_rq.add_argument("--out-dir", default="cache")
+    p_rq.add_argument("--timeout", type=int, default=240)
+    p_rq.set_defaults(func=cmd_remote_query)
 
     return p
 

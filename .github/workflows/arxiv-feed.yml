@@ -1,0 +1,109 @@
+name: Fetch arXiv HEP Feed
+
+on:
+  schedule:
+    - cron: "45 0 * * *" # 08:45 Asia/Shanghai daily
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Number of recent announcement days to fetch"
+        required: false
+        type: string
+        default: "5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arxiv-feed-branch
+  cancel-in-progress: false
+
+jobs:
+  fetch-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch arXiv new and recent listings
+        env:
+          DAYS: ${{ inputs.days || '5' }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/arxiv-feed-out
+          SAFE_DAYS="$(python3 - <<'PY'
+          import os
+          raw = os.environ.get("DAYS", "5").strip()
+          try:
+              n = int(raw)
+          except ValueError:
+              n = 5
+          print(max(1, min(14, n)))
+          PY
+          )"
+
+          NEW_EXIT=0
+          python3 scripts/fetch_arxiv.py new --cats hep-ph,hep-ex,hep-th,hep-lat --out /tmp/arxiv-feed-out/latest_new.json || NEW_EXIT=$?
+
+          REC_EXIT=0
+          python3 scripts/fetch_arxiv.py recent --cats hep-ph,hep-ex,hep-th,hep-lat --days "$SAFE_DAYS" --out /tmp/arxiv-feed-out/latest_recent.json || REC_EXIT=$?
+
+          export NEW_EXIT REC_EXIT SAFE_DAYS
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import os
+          from pathlib import Path
+
+          out = Path("/tmp/arxiv-feed-out")
+          new_path = out / "latest_new.json"
+          rec_path = out / "latest_recent.json"
+
+          new_data = json.loads(new_path.read_text(encoding="utf-8")) if new_path.exists() else {}
+          rec_data = json.loads(rec_path.read_text(encoding="utf-8")) if rec_path.exists() else {}
+
+          manifest = {
+              "fetched_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+              "days_requested": int(os.environ.get("SAFE_DAYS", "5")),
+              "new_exit_code": int(os.environ.get("NEW_EXIT", "0")),
+              "recent_exit_code": int(os.environ.get("REC_EXIT", "0")),
+              "new_per_category": new_data.get("per_category", {}),
+              "new_unique_count": new_data.get("unique_count", 0),
+              "new_errors": new_data.get("errors", []),
+              "recent_per_category": rec_data.get("per_category", {}),
+              "recent_unique_count": rec_data.get("unique_count", 0),
+              "recent_errors": rec_data.get("errors", []),
+          }
+          (out / "manifest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+          )
+          print(json.dumps(manifest, ensure_ascii=False, indent=2))
+
+          if manifest["new_exit_code"] != 0:
+              raise SystemExit(1)
+          PY
+
+      - name: Publish feed JSONs to orphan branch arxiv-feed
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/feed-push
+          mkdir -p /tmp/feed-push
+          for f in latest_new.json latest_recent.json manifest.json; do
+            if [ -f "/tmp/arxiv-feed-out/$f" ]; then
+              cp "/tmp/arxiv-feed-out/$f" "/tmp/feed-push/$f"
+            fi
+          done
+          git -C /tmp/feed-push init -b arxiv-feed
+          git -C /tmp/feed-push config user.name "github-actions[bot]"
+          git -C /tmp/feed-push config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/feed-push add .
+          git -C /tmp/feed-push commit -m "Update arXiv HEP feed ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          git -C /tmp/feed-push remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git -C /tmp/feed-push push --force origin HEAD:refs/heads/arxiv-feed

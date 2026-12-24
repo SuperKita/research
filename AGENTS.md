@@ -18,6 +18,10 @@
 - **周末/节假日去重**：以各分类页面的实际 `announcement_date` 为准；若与 `run_state.json` 中已覆盖日期完全相同，仅记录状态，不得把旧公告当成新论文。
 - **失败不推进**：若某分类抓取或解析失败，严禁推进其覆盖日期，须将错误记入 `unresolved_access_issues`。
 - **原文与查新**：对入围种子论文须调用 `paper` 子命令尝试读取 HTML 全文（若仅得摘要须明确标注`“仅读摘要/元数据，未读全文”`），并调用 `search` 与 `inspire` 检索最接近的已有文献。
+- **云端 DNS 受限回退（GitHub Actions 桥接）**：若云端定时 VM 无法解析 `arxiv.org` / `export.arxiv.org` / `inspirehep.net` DNS，改走已放行的 `github.com` 通道：
+  - 列表抓取回退：`python3 scripts/fetch_arxiv.py sync-feed --out-dir cache`（若 `manifest.json` 缺失或非当日 UTC 新鲜数据，追加 `--refresh` 触发 `arxiv-feed.yml`）获取 `cache/latest_new.json` 与 `cache/latest_recent.json`。
+  - 原文与查新回退：`python3 scripts/fetch_arxiv.py remote-query --paper-ids "<id1,id2>" --search "<q1||q2>" --inspire "<q1||q2>" --out-dir cache`（触发 `arxiv-query.yml` 并从 `origin/arxiv-queries` 拉回全部 JSON）。
+- **云端推送 `HTTP 403` 回退（分支 + 自动合并 PR）**：若 `git push origin main` 返回 `HTTP 403`，切出新分支 `daily/YYYY-MM-DD`（若冲突用 `daily/YYYY-MM-DD-HHMM`）推送后通过 `gh pr create`（GraphQL 受限时改用 REST API `gh api -X POST repos/SuperKita/research/pulls`）向 `main` 发起 PR；`auto-merge-daily.yml` 会校验改动仅限 `daily/YYYY-MM-DD.md`、`ideas.md` 与 `run_state.json` 后自动合并。
 
 ## 3. 物理去重与质量红线
 

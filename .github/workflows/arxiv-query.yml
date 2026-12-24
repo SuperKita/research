@@ -1,0 +1,77 @@
+name: On-Demand arXiv & INSPIRE Query
+
+on:
+  workflow_dispatch:
+    inputs:
+      paper_ids:
+        description: "Comma-separated arXiv IDs to fetch"
+        required: false
+        type: string
+        default: ""
+      search_query:
+        description: "arXiv API search query (separate multiple queries with ||)"
+        required: false
+        type: string
+        default: ""
+      inspire_query:
+        description: "INSPIRE-HEP query (separate multiple queries with ||)"
+        required: false
+        type: string
+        default: ""
+      max_chars:
+        description: "Maximum HTML full-text characters per paper"
+        required: false
+        type: string
+        default: "30000"
+      max_results:
+        description: "Maximum search results per query"
+        required: false
+        type: string
+        default: "15"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arxiv-queries-branch
+  cancel-in-progress: false
+
+jobs:
+  run-query:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run batch query
+        env:
+          INPUT_PAPER_IDS: ${{ inputs.paper_ids }}
+          INPUT_SEARCH_QUERY: ${{ inputs.search_query }}
+          INPUT_INSPIRE_QUERY: ${{ inputs.inspire_query }}
+          INPUT_MAX_CHARS: ${{ inputs.max_chars || '30000' }}
+          INPUT_MAX_RESULTS: ${{ inputs.max_results || '15' }}
+          OUT_DIR: /tmp/arxiv-query-out
+        run: |
+          set -euo pipefail
+          python3 scripts/run_query_batch.py
+
+      - name: Publish query JSONs to orphan branch arxiv-queries
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/query-push
+          mkdir -p /tmp/query-push
+          cp /tmp/arxiv-query-out/*.json /tmp/query-push/
+          git -C /tmp/query-push init -b arxiv-queries
+          git -C /tmp/query-push config user.name "github-actions[bot]"
+          git -C /tmp/query-push config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/query-push add .
+          git -C /tmp/query-push commit -m "Update arXiv/INSPIRE query results ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          git -C /tmp/query-push remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git -C /tmp/query-push push --force origin HEAD:refs/heads/arxiv-queries
