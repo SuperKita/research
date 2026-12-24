@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -148,6 +149,11 @@ def _http_get(url: str, timeout: int = 30, accept: str | None = None) -> tuple[i
             raise RuntimeError(f"HTTP {exc.code} for {url}: {body_preview[:200]}") from exc
         except urllib.error.URLError as exc:
             last_err = exc
+            if isinstance(exc.reason, socket.gaierror):
+                if attempt < 1:
+                    time.sleep(0.5)
+                    continue
+                raise RuntimeError(f"DNS/Network error for {url}: {exc.reason}") from exc
             if attempt < 2:
                 time.sleep(2.0 * (2**attempt))
                 continue
@@ -493,6 +499,83 @@ def _save_json(path_str: str | None, data: dict | list) -> None:
     out_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _gha_fallback_allowed() -> bool:
+    if os.environ.get("GITHUB_ACTIONS", "").lower() == "true":
+        return False
+    if os.environ.get("ARXIV_NO_GHA_FALLBACK", "").strip().lower() in {"1", "true", "yes"}:
+        return False
+    return bool(shutil.which("gh") and shutil.which("git"))
+
+
+def _gha_force_fallback() -> bool:
+    if not _gha_fallback_allowed():
+        return False
+    return os.environ.get("ARXIV_FORCE_GHA_FALLBACK", "").strip().lower() in {"1", "true", "yes"}
+
+
+def _is_network_error_msg(msg: str) -> bool:
+    low = (msg or "").lower()
+    markers = (
+        "network error",
+        "name or service not known",
+        "temporary failure in name resolution",
+        "nodename nor servname",
+        "gaierror",
+    )
+    return any(m in low for m in markers)
+
+
+def _ensure_fresh_feed(out_dir: Path, days: int = 5, max_age_hours: float = 3.0) -> tuple[dict, list[str]]:
+    filenames = ["latest_new.json", "latest_recent.json", "manifest.json"]
+    try:
+        extracted = _extract_branch_json_files("arxiv-feed", out_dir, filenames)
+        manifest_path = out_dir / "manifest.json"
+        new_path = out_dir / "latest_new.json"
+        rec_path = out_dir / "latest_recent.json"
+        if manifest_path.exists() and new_path.exists() and rec_path.exists():
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            fetched = _parse_iso_utc(str(manifest.get("fetched_at_utc", "")))
+            age_ok = (
+                fetched is not None
+                and (dt.datetime.now(dt.timezone.utc) - fetched).total_seconds() <= max_age_hours * 3600.0
+            )
+            if (
+                age_ok
+                and manifest.get("new_exit_code") == 0
+                and manifest.get("recent_exit_code") == 0
+                and not manifest.get("new_errors")
+                and int(manifest.get("days_requested") or 0) >= days
+            ):
+                return manifest, extracted
+    except Exception:
+        pass
+
+    _dispatch_and_wait_workflow("arxiv-feed.yml", {"days": str(days)}, timeout_sec=180)
+    extracted = _extract_branch_json_files("arxiv-feed", out_dir, filenames)
+    manifest_path = out_dir / "manifest.json"
+    if not manifest_path.exists():
+        raise RuntimeError(f"manifest.json was not found on origin/arxiv-feed after refresh (extracted: {extracted})")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    return manifest, extracted
+
+
+def _fetch_single_query_via_gha(fields: dict[str, str], expected_filename: str, timeout_sec: int = 240) -> dict:
+    tmp_dir = Path(tempfile.mkdtemp(prefix="arxiv-query-auto-"))
+    try:
+        _dispatch_and_wait_workflow("arxiv-query.yml", fields, timeout_sec=timeout_sec)
+        _extract_branch_json_files("arxiv-queries", tmp_dir, filenames=None)
+        target_path = tmp_dir / expected_filename
+        if not target_path.exists():
+            manifest_path = tmp_dir / "query_manifest.json"
+            err_detail = manifest_path.read_text(encoding="utf-8") if manifest_path.exists() else "missing result JSON"
+            raise RuntimeError(
+                f"GitHub Actions bridge did not return {expected_filename}: {err_detail[:500]}"
+            )
+        return json.loads(target_path.read_text(encoding="utf-8"))
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
 def cmd_new(args: argparse.Namespace) -> int:
     cats = _validate_cats(args.cats)
     bucket_rank = {"new": 0, "cross": 1, "replace": 2, "unknown": 3}
@@ -500,66 +583,93 @@ def cmd_new(args: argparse.Namespace) -> int:
     per_category: dict[str, dict] = {}
     dedup: dict[str, dict] = {}
     errors: list[dict] = []
+    forced = _gha_force_fallback()
 
-    for cat in cats:
-        url = f"https://arxiv.org/list/{cat}/new"
-        try:
-            status, body, final_url = _http_get(url)
-            _check_captcha_or_block(body, final_url)
-            parser = ArxivListingParser()
-            parser.feed(body)
-            parser.close()
+    if not forced:
+        for cat in cats:
+            url = f"https://arxiv.org/list/{cat}/new"
+            try:
+                status, body, final_url = _http_get(url)
+                _check_captcha_or_block(body, final_url)
+                parser = ArxivListingParser()
+                parser.feed(body)
+                parser.close()
 
-            ann_date = None
-            ann_header = ""
-            for h in parser.h3_headers:
-                if "showing new listings for" in h.lower():
-                    ann_header = h
-                    ann_date = _parse_listing_date(h)
-                    break
-            if ann_date is None and parser.entries:
-                ann_date = parser.entries[0].get("announcement_date")
+                ann_date = None
+                ann_header = ""
+                for h in parser.h3_headers:
+                    if "showing new listings for" in h.lower():
+                        ann_header = h
+                        ann_date = _parse_listing_date(h)
+                        break
+                if ann_date is None and parser.entries:
+                    ann_date = parser.entries[0].get("announcement_date")
 
-            if "<dt" in body.lower() and not parser.entries:
-                err_msg = f"HTTP {status} returned <dt> tags for {cat}/new but parsed 0 entries (possible HTML layout change)."
+                if "<dt" in body.lower() and not parser.entries:
+                    err_msg = f"HTTP {status} returned <dt> tags for {cat}/new but parsed 0 entries (possible HTML layout change)."
+                    per_category[cat] = {
+                        "status": "parse_error",
+                        "url": url,
+                        "announcement_date": ann_date,
+                        "announcement_header": ann_header,
+                        "counts": {"new": 0, "cross": 0, "replace": 0, "total": 0},
+                        "error": err_msg,
+                    }
+                    errors.append({"category": cat, "error": err_msg})
+                    continue
+
+                counts = {"new": 0, "cross": 0, "replace": 0}
+                for item in parser.entries:
+                    b = item["bucket"]
+                    if b in counts:
+                        counts[b] += 1
+                    pid = item["id"]
+                    seen_rec = {"category": cat, "bucket": b}
+                    if pid not in dedup:
+                        item_copy = dict(item)
+                        item_copy["seen_in"] = [seen_rec]
+                        dedup[pid] = item_copy
+                    else:
+                        dedup[pid]["seen_in"].append(seen_rec)
+                        if bucket_rank.get(b, 9) < bucket_rank.get(dedup[pid]["bucket"], 9):
+                            dedup[pid]["bucket"] = b
+
                 per_category[cat] = {
-                    "status": "parse_error",
+                    "status": "ok",
                     "url": url,
                     "announcement_date": ann_date,
                     "announcement_header": ann_header,
-                    "counts": {"new": 0, "cross": 0, "replace": 0, "total": 0},
-                    "error": err_msg,
+                    "counts": {**counts, "total": len(parser.entries)},
                 }
+            except Exception as exc:
+                err_msg = str(exc)
+                per_category[cat] = {"status": "error", "url": url, "error": err_msg}
                 errors.append({"category": cat, "error": err_msg})
-                continue
 
-            counts = {"new": 0, "cross": 0, "replace": 0}
-            for item in parser.entries:
-                b = item["bucket"]
-                if b in counts:
-                    counts[b] += 1
-                pid = item["id"]
-                seen_rec = {"category": cat, "bucket": b}
-                if pid not in dedup:
-                    item_copy = dict(item)
-                    item_copy["seen_in"] = [seen_rec]
-                    dedup[pid] = item_copy
-                else:
-                    dedup[pid]["seen_in"].append(seen_rec)
-                    if bucket_rank.get(b, 9) < bucket_rank.get(dedup[pid]["bucket"], 9):
-                        dedup[pid]["bucket"] = b
-
-            per_category[cat] = {
-                "status": "ok",
-                "url": url,
-                "announcement_date": ann_date,
-                "announcement_header": ann_header,
-                "counts": {**counts, "total": len(parser.entries)},
-            }
-        except Exception as exc:
-            err_msg = str(exc)
-            per_category[cat] = {"status": "error", "url": url, "error": err_msg}
-            errors.append({"category": cat, "error": err_msg})
+    all_net_err = len(errors) == len(cats) and all(_is_network_error_msg(e.get("error", "")) for e in errors)
+    if (forced or all_net_err) and _gha_fallback_allowed():
+        print("[fetch_arxiv] Falling back to GitHub Actions bridge for `new`.", file=sys.stderr)
+        tmp_dir = Path(tempfile.mkdtemp(prefix="arxiv-feed-sync-"))
+        try:
+            manifest, _ = _ensure_fresh_feed(tmp_dir, days=5)
+            new_path = tmp_dir / "latest_new.json"
+            if not new_path.exists():
+                raise RuntimeError("GitHub Actions bridge did not provide latest_new.json.")
+            payload = json.loads(new_path.read_text(encoding="utf-8"))
+        finally:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+        _save_json(args.out, payload)
+        summary = {
+            "source": "github_actions_bridge",
+            "bridge_fetched_at_utc": manifest.get("fetched_at_utc"),
+            "fetched_at": payload.get("fetched_at"),
+            "out": args.out,
+            "per_category": payload.get("per_category", {}),
+            "unique_count": payload.get("unique_count", 0),
+            "errors": payload.get("errors", []),
+        }
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return 1 if len(payload.get("errors", [])) == len(cats) else 0
 
     entries_list = list(dedup.values())
     payload = {
@@ -588,63 +698,90 @@ def cmd_recent(args: argparse.Namespace) -> int:
     per_category: dict[str, dict] = {}
     dedup: dict[str, dict] = {}
     errors: list[dict] = []
+    forced = _gha_force_fallback()
 
-    for cat in cats:
-        url = f"https://arxiv.org/list/{cat}/recent?skip=0&show={args.show}"
-        try:
-            status, body, final_url = _http_get(url)
-            _check_captcha_or_block(body, final_url)
-            parser = ArxivListingParser()
-            parser.feed(body)
-            parser.close()
+    if not forced:
+        for cat in cats:
+            url = f"https://arxiv.org/list/{cat}/recent?skip=0&show={args.show}"
+            try:
+                status, body, final_url = _http_get(url)
+                _check_captcha_or_block(body, final_url)
+                parser = ArxivListingParser()
+                parser.feed(body)
+                parser.close()
 
-            if "<dt" in body.lower() and not parser.entries:
-                err_msg = f"HTTP {status} returned <dt> tags for {cat}/recent but parsed 0 entries."
-                per_category[cat] = {"status": "parse_error", "url": url, "error": err_msg}
-                errors.append({"category": cat, "error": err_msg})
-                continue
+                if "<dt" in body.lower() and not parser.entries:
+                    err_msg = f"HTTP {status} returned <dt> tags for {cat}/recent but parsed 0 entries."
+                    per_category[cat] = {"status": "parse_error", "url": url, "error": err_msg}
+                    errors.append({"category": cat, "error": err_msg})
+                    continue
 
-            dates_seen: list[str] = []
-            filtered: list[dict] = []
-            for item in parser.entries:
-                d = item.get("announcement_date") or "unknown"
-                if d not in dates_seen:
-                    if len(dates_seen) >= args.days:
-                        break
-                    dates_seen.append(d)
-                filtered.append(item)
+                dates_seen: list[str] = []
+                filtered: list[dict] = []
+                for item in parser.entries:
+                    d = item.get("announcement_date") or "unknown"
+                    if d not in dates_seen:
+                        if len(dates_seen) >= args.days:
+                            break
+                        dates_seen.append(d)
+                    filtered.append(item)
 
-            for item in filtered:
-                pid = item["id"]
-                is_cross = bool(
-                    item.get("is_cross_tag")
-                    or (item.get("primary_subject") and item["primary_subject"] != cat)
-                )
-                seen_rec = {
-                    "category": cat,
-                    "announcement_date": item.get("announcement_date"),
-                    "is_cross": is_cross,
+                for item in filtered:
+                    pid = item["id"]
+                    is_cross = bool(
+                        item.get("is_cross_tag")
+                        or (item.get("primary_subject") and item["primary_subject"] != cat)
+                    )
+                    seen_rec = {
+                        "category": cat,
+                        "announcement_date": item.get("announcement_date"),
+                        "is_cross": is_cross,
+                    }
+                    if pid not in dedup:
+                        item_copy = dict(item)
+                        item_copy["bucket"] = "cross" if is_cross else "new"
+                        item_copy["seen_in"] = [seen_rec]
+                        dedup[pid] = item_copy
+                    else:
+                        dedup[pid]["seen_in"].append(seen_rec)
+                        if not is_cross:
+                            dedup[pid]["bucket"] = "new"
+
+                per_category[cat] = {
+                    "status": "ok",
+                    "url": url,
+                    "dates_covered": dates_seen,
+                    "entry_count": len(filtered),
                 }
-                if pid not in dedup:
-                    item_copy = dict(item)
-                    item_copy["bucket"] = "cross" if is_cross else "new"
-                    item_copy["seen_in"] = [seen_rec]
-                    dedup[pid] = item_copy
-                else:
-                    dedup[pid]["seen_in"].append(seen_rec)
-                    if not is_cross:
-                        dedup[pid]["bucket"] = "new"
+            except Exception as exc:
+                err_msg = str(exc)
+                per_category[cat] = {"status": "error", "url": url, "error": err_msg}
+                errors.append({"category": cat, "error": err_msg})
 
-            per_category[cat] = {
-                "status": "ok",
-                "url": url,
-                "dates_covered": dates_seen,
-                "entry_count": len(filtered),
-            }
-        except Exception as exc:
-            err_msg = str(exc)
-            per_category[cat] = {"status": "error", "url": url, "error": err_msg}
-            errors.append({"category": cat, "error": err_msg})
+    all_net_err = len(errors) == len(cats) and all(_is_network_error_msg(e.get("error", "")) for e in errors)
+    if (forced or all_net_err) and _gha_fallback_allowed():
+        print("[fetch_arxiv] Falling back to GitHub Actions bridge for `recent`.", file=sys.stderr)
+        tmp_dir = Path(tempfile.mkdtemp(prefix="arxiv-feed-sync-"))
+        try:
+            manifest, _ = _ensure_fresh_feed(tmp_dir, days=args.days)
+            rec_path = tmp_dir / "latest_recent.json"
+            if not rec_path.exists():
+                raise RuntimeError("GitHub Actions bridge did not provide latest_recent.json.")
+            payload = json.loads(rec_path.read_text(encoding="utf-8"))
+        finally:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+        _save_json(args.out, payload)
+        summary = {
+            "source": "github_actions_bridge",
+            "bridge_fetched_at_utc": manifest.get("fetched_at_utc"),
+            "fetched_at": payload.get("fetched_at"),
+            "out": args.out,
+            "per_category": payload.get("per_category", {}),
+            "unique_count": payload.get("unique_count", 0),
+            "errors": payload.get("errors", []),
+        }
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return 1 if len(payload.get("errors", [])) == len(cats) else 0
 
     entries_list = list(dedup.values())
     payload = {
@@ -698,9 +835,45 @@ def cmd_paper(args: argparse.Namespace) -> int:
     norm_id = _validate_arxiv_id(args.id)
     base_id, req_ver = _split_version(norm_id)
 
+    def _fallback_paper() -> int:
+        print(f"[fetch_arxiv] Falling back to GitHub Actions bridge for `paper {norm_id}`.", file=sys.stderr)
+        safe_id = norm_id.replace("/", "_")
+        payload = _fetch_single_query_via_gha(
+            {"paper_ids": norm_id, "max_chars": str(args.max_chars)},
+            f"paper_{safe_id}.json",
+            timeout_sec=240,
+        )
+        _save_json(args.out, payload)
+        meta = payload.get("metadata") or {}
+        id_ver = meta.get("id_with_version") or norm_id
+        summary = {
+            "source": "github_actions_bridge",
+            "id": meta.get("id", base_id),
+            "id_with_version": id_ver,
+            "title": meta.get("title", ""),
+            "fulltext_source": payload.get("fulltext_source", "abstract_only"),
+            "html_status": payload.get("html_status"),
+            "total_chars": payload.get("total_chars", 0),
+            "truncated": payload.get("truncated", False),
+            "html_note": payload.get("html_note", ""),
+            "out": args.out,
+        }
+        if not args.out:
+            summary["fulltext"] = payload.get("fulltext", "")
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return 0
+
+    if _gha_force_fallback():
+        return _fallback_paper()
+
     params = urllib.parse.urlencode({"id_list": norm_id, "start": 0, "max_results": 1})
     meta_url = f"https://export.arxiv.org/api/query?{params}"
-    _, xml_text, _ = _http_get(meta_url, accept="application/atom+xml")
+    try:
+        _, xml_text, _ = _http_get(meta_url, accept="application/atom+xml")
+    except Exception as exc:
+        if _is_network_error_msg(str(exc)) and _gha_fallback_allowed():
+            return _fallback_paper()
+        raise
     entries = _parse_atom_entries(xml_text)
     meta = entries[0] if entries else {"id": base_id, "id_with_version": norm_id, "version": req_ver}
 
@@ -740,6 +913,9 @@ def cmd_paper(args: argparse.Namespace) -> int:
         except Exception as exc:
             html_note = str(exc)
 
+    if fulltext_source == "abstract_only" and _is_network_error_msg(html_note) and _gha_fallback_allowed():
+        return _fallback_paper()
+
     payload = {
         "metadata": meta,
         "fulltext_source": fulltext_source,
@@ -770,6 +946,21 @@ def cmd_paper(args: argparse.Namespace) -> int:
 
 
 def cmd_search(args: argparse.Namespace) -> int:
+    def _fallback_search() -> int:
+        print("[fetch_arxiv] Falling back to GitHub Actions bridge for `search`.", file=sys.stderr)
+        payload = _fetch_single_query_via_gha(
+            {"search_query": args.query, "max_results": str(args.max)},
+            "search_1.json",
+            timeout_sec=240,
+        )
+        payload["source"] = "github_actions_bridge"
+        _save_json(args.out, payload)
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return 0
+
+    if _gha_force_fallback():
+        return _fallback_search()
+
     params = urllib.parse.urlencode(
         {
             "search_query": args.query,
@@ -780,7 +971,12 @@ def cmd_search(args: argparse.Namespace) -> int:
         }
     )
     url = f"https://export.arxiv.org/api/query?{params}"
-    _, xml_text, _ = _http_get(url, accept="application/atom+xml")
+    try:
+        _, xml_text, _ = _http_get(url, accept="application/atom+xml")
+    except Exception as exc:
+        if _is_network_error_msg(str(exc)) and _gha_fallback_allowed():
+            return _fallback_search()
+        raise
     entries = _parse_atom_entries(xml_text)
     compact = [
         {
@@ -803,6 +999,21 @@ def cmd_search(args: argparse.Namespace) -> int:
 
 
 def cmd_inspire(args: argparse.Namespace) -> int:
+    def _fallback_inspire() -> int:
+        print("[fetch_arxiv] Falling back to GitHub Actions bridge for `inspire`.", file=sys.stderr)
+        payload = _fetch_single_query_via_gha(
+            {"inspire_query": args.query, "max_results": str(args.max)},
+            "inspire_1.json",
+            timeout_sec=240,
+        )
+        payload["source"] = "github_actions_bridge"
+        _save_json(args.out, payload)
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return 0
+
+    if _gha_force_fallback():
+        return _fallback_inspire()
+
     params = urllib.parse.urlencode(
         {
             "q": args.query,
@@ -812,7 +1023,12 @@ def cmd_inspire(args: argparse.Namespace) -> int:
         }
     )
     url = f"https://inspirehep.net/api/literature?{params}"
-    _, text, _ = _http_get(url, accept="application/json")
+    try:
+        _, text, _ = _http_get(url, accept="application/json")
+    except Exception as exc:
+        if _is_network_error_msg(str(exc)) and _gha_fallback_allowed():
+            return _fallback_inspire()
+        raise
     data = json.loads(text)
     hits = data.get("hits", {}).get("hits", [])
     results: list[dict] = []
