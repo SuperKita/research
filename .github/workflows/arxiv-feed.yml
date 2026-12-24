@@ -51,7 +51,7 @@ jobs:
           python3 scripts/fetch_arxiv.py new --cats hep-ph,hep-ex,hep-th,hep-lat --out /tmp/arxiv-feed-out/latest_new.json || NEW_EXIT=$?
 
           REC_EXIT=0
-          python3 scripts/fetch_arxiv.py recent --cats hep-ph,hep-ex,hep-th,hep-lat --days "$SAFE_DAYS" --out /tmp/arxiv-feed-out/latest_recent.json || REC_EXIT=$?
+          python3 scripts/fetch_arxiv.py recent --cats hep-ph,hep-ex,hep-th,hep-lat --days "$SAFE_DAYS" --show 1000 --out /tmp/arxiv-feed-out/latest_recent.json || REC_EXIT=$?
 
           export NEW_EXIT REC_EXIT SAFE_DAYS
           python3 - <<'PY'
