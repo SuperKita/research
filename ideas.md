@@ -68,3 +68,32 @@
 - **工具映射与边界**：`FeynRules`（$(\zeta_1,\zeta_2,\zeta_{\mathrm{CP}})$ UFO）+ `MadGraph`（振幅与非偏振对账）+ `Delphes`（中心光子接收度）+ Python 弹性双质子光子密度矩阵/软存活偏振产生器 + `XGBoost`/无分箱似然（对比不加权 $\langle\cos 2\Delta\phi_{pp}\rangle$ 基线）；`micrOMEGAs` 不适用。工具不能自动解决：`gamma-UPC+MG5` 各向同性 $k_T$-smearing 会抹除线偏振、标准 `Delphes` 无 Roman Pot 磁光学传输矩阵、$S^2(b_\perp)$ 与堆叠偶然符合稀释须独立建模、高能区 EFT 幺正性截断须手工校验。
 - **否证条件与最小验证**：若公开 HL-LHC PPS/AFP 光学分辨率导致 $|A_2^{\mathrm{obs}}|<0.15$ 使 $N_S=50$ 下仍 $<2\sigma$，则 HL-LHC 路线被否证；若多变量 ML 相对不加权矩提升 $<15\%$，则放弃 ML 复杂化直接采用无分箱解析似然或降级。详见 [daily/2026-12-08.md](daily/2026-12-08.md)。
 
+### `IDEA-005`：单态复标量+矢量类顶夸克（$S+T$）紫外模型中 $345\,\mathrm{GeV}$ 近阈值赝标量的 $T$-圈主导检验：$\gamma\gamma/Z\gamma$ 与 $t\bar t$ 干涉量子层析联合约束
+
+- **状态**：`待最小验证` | **首次记录**：`2026-12-25` | **类型**：`独立新课题` | **优先级**：`中`
+- **去重键**：`singlet-vlq-345gev-pseudoscalar-tloop-diphoton-ttbar-threshold-tomography`
+- **来源论文**：[A pseudoscalar coupling to the top quark near the $t\bar t$ threshold in a model with a complex singlet and a vector-like quark](https://arxiv.org/abs/2612.38623)（`arXiv:2612.38623v1`，Yoshiki Matsuoka；投稿日 `2026-12-23`，公告日 `2026-12-24`；全文状态：`HTML 全文已精读（正文 Sec. 1–6 全文已读，附录 B 末尾截断）`）
+- **核心物理问题**：
+  - *问题*：在可重整化 $S+T$（复单态 + 单态 VLQ $T$）模型给出的 $345\,\mathrm{GeV}$ 近阈值赝标量 $\phi_a$ 中，考虑重夸克 $T$-圈主导胶子融合与复相位 $\arg(y_T)/R_{as}$ 诱导的 $(c_g,\tilde c_g)$ 后，HL-LHC 下该模型会先被 $\gamma\gamma/Z\gamma$ 窄共振排除/发现，还是能在近阈值 $t\bar t$ 干涉线型与量子层析极化不对称 $B_i-\bar B_i$ 上区分纯 QCD toponium $\eta_t$、$T$-圈主导窄单态 $\phi_a$ 与 $y_t$-主导赝标量 $A$？
+  - *原文事实*：`2612.38623v1` 展示仅 $T$ 与 $S$ 耦合时，经 $t$–$T$ 混合诱导的 $|y^P_{\phi_a tt}|$ 可达 $2.54\times 10^{-3}$（独立 $y_t$）至 $3.70\times 10^{-3}$（固定 $m_t=172.1\,\mathrm{GeV}$），通过 $S,T,U$、$B_s^0\to\mu^+\mu^-$、$\alpha_{\rm eff}$、$\kappa_t^S$、CMS $M_T\ge 1.48\,\mathrm{TeV}$、$m_t$、$d_{e,n,p}$ 与标量势极小约束；原文未计算 $T$-圈 $gg\to\phi_a$、$\phi_a$ 衰变宽度/$\gamma\gamma$ 限制及 $t\bar t$ 阈值线型。
+  - *自主物理推断*：解析核算显示 Table 4 基准（$M_T=1.585\,\mathrm{TeV}, y_T=1.0, |y^P_{\phi_a tt}|=3.704\times 10^{-3}$）下 $T$-圈振幅约为顶夸克混合圈的 $8.46$ 倍（等效 $|y^P_{tt,\mathrm{eff}}|\simeq 0.0313$），$\beta_t=0.0681$ 使 $\Gamma(\phi_a\to t\bar t)\simeq 0.038\,\mathrm{MeV}$ 低于 $\Gamma(\phi_a\to gg)\simeq 0.102\,\mathrm{MeV}$，粗估直共振 $\sigma(gg\to\phi_a\to t\bar t)\sim 2.4\text{--}16\,\mathrm{fb}$（远低于 $\sim 7\text{--}9\,\mathrm{pb}$ 阈值超额）而 $\sigma(\gamma\gamma)\sim 0.002\text{--}0.5\,\mathrm{fb}$（逼近 Run-2/HL-LHC 边界）；同时复 $y_T$ 残余相位 $\delta_T\sim 0.06\text{--}0.24\,\mathrm{rad}$ 与 $R_{as}$ 混合自然生成 `2612.29523` 中的胶子 CP 相位 $\xi_g$。
+  - *待验证假设*：(a) 纳入真实 $R_{ah}$ 稀释、NLO $K$ 因子与 $N_T=1,2$ 后，Run-2/HL-LHC $\gamma\gamma/Z\gamma$ 与 $t\bar t$ 量子层析的相对覆盖关系；(b) $m_t^{\mathrm{pole}}$ 定义不确定度对 $\phi_a\to t\bar t$ 开闭及干涉线型的影响。
+- **有限查新与差异**：INSPIRE/arXiv 比对 `2612.29523`（$m_S>2m_t$ 重标量 EFT 层析）、`2612.35682`（$m_S<2m_t$ 单圈虚修正层析）、`2611.27704`（仅读摘要：2HDM 类赝标量与 $\eta_t$ 干涉）、`2512.08807`（2HD+a）与 Matsuoka 前作 `2410.04672`/`2510.16828`/`2608.19651`，未见对 $S+T$ 紫外模型做 $T$-圈 $\gamma\gamma/Z\gamma$ vs 近阈值 $t\bar t$ 层析联合约束的同类工作（注：未查到重复不等于证明原创）；与用户已有工作完全正交。
+- **工具映射与边界**：`FeynRules`（$S+T$ 与 dim-5 有效 UFO）+ `MadGraph+Pythia8+Delphes`（$\gamma\gamma, Z\gamma$ 与含自旋关联 $t\bar t$）+ `XGBoost`/轮廓似然（对比 1D $m_{\gamma\gamma}/m_{t\bar t}$ 基线）；`micrOMEGAs` 不适用。工具不能自动解决：近阈值 QCD toponium $\eta_t$ 非微扰波函数/库仑重求和（须外部 NRQCD 模板）、8 项低能/电弱预筛与 $m_t^{\mathrm{pole}}$ 阈值离壳细节。
+- **否证条件与最小验证**：若单一代 $N_T=1$ 在 Eq. (25) 及 Run-2 $\gamma\gamma$ 上限内，HL-LHC $\gamma\gamma$ 均 $<2\sigma$ 且 $t\bar t$ 干涉与 $B_i-\bar B_i$ 均 $<1\sigma$，则转化为简短 no-go 或扩展至 $N_T\ge 2$/放弃；若 ML 层析较 1D $m_{\gamma\gamma}$ 增益 $<10\%$ 则放弃 ML。详见 [daily/2026-12-25.md](daily/2026-12-25.md)。
+
+### `IDEA-006`：HL-LHC $M_W$ 精密测量中轻 BSM 与 $\Delta M_W$ 退化的多观测量破解：高反冲 $u_T$（$W+j$）、$p_T^\gamma / m_T(\ell\gamma,\mathrm{mET})$ 与 $e/\mu$ 味比联合轮廓似然
+
+- **状态**：`待最小验证` | **首次记录**：`2026-12-25` | **类型**：`独立新课题` | **优先级**：`中`
+- **去重键**：`hl-lhc-mw-bsm-degeneracy-recoil-ut-ptgamma-mt-flavor-ratio-ml`
+- **来源论文**：[Enlightening BSM in $W$ boson mass measurements](https://arxiv.org/abs/2612.37817)（`arXiv:2612.37817v1`，Kaustubh Agashe, Roberto Franceschini, Shufang Su, Xing Wang；投稿日 `2026-12-22`，公告日 `2026-12-24`；全文状态：`HTML 全文已精读`）
+- **核心物理问题**：
+  - *问题*：针对 `2612.37817v1` 中仍受 $\Delta M_W$ 退化困扰或遗漏关键运动学维度的轻 BSM（压缩辐射衰变弱规范微子 $\tilde\chi_2^0\to\tilde\chi_1^0\gamma$、亲中微子标量 $W\to\mu\nu\phi$ 与暗矢量/重子数 $pp\to WZ'_B$），在引入相关 PDF/QCD/$p_T^W$ 系统误差协方差后，联合高反冲 $u_T>30\,\mathrm{GeV}$（$W+j$）、$p_T^\gamma/m_T(\ell\gamma,\mathrm{mET})$、$e/\mu$ 味比与轻量化 ML 似然比能否显著超越原文 1D $p_T^\ell$ 与 2D $p_T^\ell\times\Delta R(\gamma,\ell)$ 基线？
+  - *原文事实*：`2612.37817v1` 用 `MG5_aMC@NLO + Pythia8 + Delphes`（HL-LHC $3\,\mathrm{ab}^{-1}$，非相关常数 $\epsilon_{1D}=0.5\%,\epsilon_{2D}=1.0\%$，固定 `u_T ≤ 30 GeV`）给出 2-dof 68% CL 轮廓：$m_{\nu_4}=10\,\mathrm{GeV}$ 联合 $|U_{4\mu}|^2\le 0.030$；压缩 pMSSM（`SPheno v4.0.7`，`SModelS 3.1.1` 未排除）2D $W\gamma$ 将 $\mu$ 从 $\le 9.3$ 收紧至 $\le 0.20$；亲中微子标量 $\lambda_{\mu\mu}\le 2.29$ 与 $Z'_B$ $g_{Z'_B}\le 0.065$ 仍由包容性 1D 拟合主导。原文未使用 $p_T^\gamma$、$m_T(\ell,\mathrm{mET})$、$m_T(\ell\gamma,\mathrm{mET})$、高 $u_T$ 或 $e/\mu$ 味比，亦未建模相关 nuisance 误差。
+  - *自主物理推断*：级联光子集中在 $p_T^\gamma\gtrsim 30\text{--}40\,\mathrm{GeV}$；$pp\to WZ'_B$ 在高 $u_T$ 处 $S/B$ 升高且 $m_T$ 对反冲一阶不敏感而 $p_T^\ell$ 展宽可拆解 $(\Delta M_W, g_{Z'_B})$；$e/\mu$ 味比可抵消味特定 $W\to\mu\nu\phi$ 的共同理论误差；同时须警惕最小 HNL 下 $m_{\nu_4}=10\,\mathrm{GeV}, |U_{4\mu}|^2\sim 0.03$ 早已受 LEP/LHC 排除（仅作模板）。
+  - *待验证假设*：(a) 纳入随 $u_T$ 增大的真实 QCD/PDF 相关系统误差后，高 $u_T$ 是否仍净改善 $Z'_B$ 轮廓；(b) $p_T^\gamma/m_T(\ell\gamma,\mathrm{mET})$ 与 $e/\mu$ 味比对压缩 pMSSM/亲中微子标量的收紧幅度；(c) ML 相对简单 2D 解析模板的真实增益。
+- **有限查新与差异**：arXiv/INSPIRE 检索未发现将高 $u_T$ 反冲、$p_T^\gamma/m_T(\ell\gamma,\mathrm{mET})$、$e/\mu$ 味比及真实相关 nuisance 矩阵结合破解 $M_W$-BSM 退化的同类文献（注：未查到重复不等于证明原创；且 `2612.37817v1` 作者刚发文并预告 $WW/WZ$，须警惕撞车）；与用户已有工作完全正交。
+- **工具映射与边界**：`FeynRules`（$\phi, Z'_B, \nu_4$ UFO）+ `SPheno v4.0.7`（避开 $\le 4.0.6$ 标量圈 bug）+ `MadGraph+Pythia8+Delphes`（$W+0,1j, W\gamma$ 及电弱ino）+ `XGBoost`/相关矩阵 $\chi^2$ 轮廓拟合；`micrOMEGAs` 可选仅用于验证 pMSSM 丰度背景。工具不能自动解决：达 $10\,\mathrm{MeV}$ 绝对精度所需的 NNLO+N$^3$LL $p_T^W$ 与 EW 重求和、高堆叠 `Delphes` 粗糙的 $\mathrm{mET}$/假光子建模及介子/LEP 外部限制。
+- **否证条件与最小验证**：若加入相关系统误差后高 $u_T$ 对 $Z'_B$ 联合轮廓面积改善 $<20\%$，则停止 $W+j$ 子线；若 ML 较简单 2D 解析分箱提升 $<15\%$，则舍弃 ML。详见 [daily/2026-12-25.md](daily/2026-12-25.md)。
+
+

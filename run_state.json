@@ -4,59 +4,62 @@
   "automation_id": "daily-arxiv-hep-ideas",
   "display_name": "arXiv HEP 每日选题助手",
   "schedule": "CRON_TZ=Asia/Shanghai 0 9 * * *",
-  "last_run_at": "2026-12-08T22:19:38+08:00",
+  "last_run_at": "2026-12-25T09:15:09+08:00",
   "last_run_status": "ok",
-  "last_fully_covered_announcement_date": "2026-12-08",
-  "backfill_pending": false,
+  "last_fully_covered_announcement_date": "2026-12-24",
+  "backfill_pending": true,
   "categories": {
     "hep-ph": {
-      "last_fully_covered_announcement_date": "2026-12-08",
+      "last_fully_covered_announcement_date": "2026-12-24",
       "last_listing_counts": {
-        "new": 59,
-        "cross": 15,
-        "replace": 42,
-        "total": 116
+        "new": 44,
+        "cross": 21,
+        "replace": 23,
+        "total": 88
       }
     },
     "hep-ex": {
-      "last_fully_covered_announcement_date": "2026-12-08",
+      "last_fully_covered_announcement_date": "2026-12-24",
       "last_listing_counts": {
-        "new": 11,
-        "cross": 22,
-        "replace": 19,
-        "total": 52
+        "new": 4,
+        "cross": 16,
+        "replace": 7,
+        "total": 27
       }
     },
     "hep-th": {
-      "last_fully_covered_announcement_date": "2026-12-08",
+      "last_fully_covered_announcement_date": "2026-12-24",
       "last_listing_counts": {
-        "new": 33,
-        "cross": 42,
-        "replace": 60,
-        "total": 135
+        "new": 52,
+        "cross": 35,
+        "replace": 38,
+        "total": 125
       }
     },
     "hep-lat": {
-      "last_fully_covered_announcement_date": "2026-12-08",
+      "last_fully_covered_announcement_date": "2026-12-24",
       "last_listing_counts": {
-        "new": 3,
-        "cross": 7,
-        "replace": 9,
-        "total": 19
+        "new": 0,
+        "cross": 6,
+        "replace": 4,
+        "total": 10
       }
     }
   },
-  "next_idea_number": 5,
+  "next_idea_number": 7,
   "candidate_ids": [
     "IDEA-001",
     "IDEA-002",
     "IDEA-003",
-    "IDEA-004"
+    "IDEA-004",
+    "IDEA-005",
+    "IDEA-006"
   ],
   "legacy_dedup_ids": [
     "2610.11088",
     "2610.11335",
-    "2509.17718"
+    "2509.17718",
+    "2612.30029"
   ],
   "reviewed_ids": [
     "2612.07879",
@@ -76,8 +79,35 @@
     "2612.08210",
     "2612.10020",
     "2612.09413",
-    "2609.08470"
+    "2609.08470",
+    "2612.38623",
+    "2612.37817",
+    "2612.39021",
+    "2612.38573",
+    "2612.37781",
+    "2612.39354",
+    "2612.37976",
+    "2612.38669",
+    "2612.38741",
+    "2612.39331",
+    "2612.39439",
+    "2612.37825",
+    "2612.37832",
+    "2612.38980",
+    "2612.39643",
+    "2612.37779",
+    "2612.38394",
+    "2612.38812",
+    "2612.35682",
+    "2612.29523",
+    "2612.27381",
+    "2612.30029",
+    "2612.29834",
+    "2612.37319",
+    "2612.37245"
   ],
-  "unresolved_access_issues": [],
-  "notes": "Initialized standalone Antigravity tracking workspace. E:/IDEA追踪 and original research folders remain untouched. First end-to-end verified run completed on 2026-12-07 (Asia/Shanghai) with scripts/fetch_arxiv.py parser fixes for full-name listing dates and Cross submissions headings. 2026-12-08 (Asia/Shanghai) run covered 257 unique entries across hep-ph/hep-ex/hep-th/hep-lat and added IDEA-003 and IDEA-004."
+  "unresolved_access_issues": [
+    "2611.27704 HTML fulltext fetch failed twice via GHA bridge (metadata/abstract read via INSPIRE only)."
+  ],
+  "notes": "Initialized standalone Antigravity tracking workspace. E:/IDEA追踪 and original research folders remain untouched. 2026-12-07 covered 2026-12-07 (IDEA-001, IDEA-002). 2026-12-08 covered 2026-12-08 (IDEA-003, IDEA-004). 2026-12-25 (Asia/Shanghai) run used GHA DNS fallback, fully covered 2026-12-24 /new (207 unique entries) and added IDEA-005 and IDEA-006; recent --days 5 covered titles for 2026-12-18/21/22/23 (flagged user's own FCC-ee ALP preprint 2612.30029 in legacy_dedup_ids). Gap 2026-12-09 through 2026-12-17 (7 announcement days) was outside recent --days 5 and remains uncovered (backfill_pending=true); 2026-12-18/21/22/23 were title-triaged only. Three complex arXiv API search queries failed transiently in GHA bridge and were covered by INSPIRE equivalents."
 }
