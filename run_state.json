@@ -4,56 +4,58 @@
   "automation_id": "daily-arxiv-hep-ideas",
   "display_name": "arXiv HEP 每日选题助手",
   "schedule": "CRON_TZ=Asia/Shanghai 0 9 * * *",
-  "last_run_at": "2026-12-25T09:15:09+08:00",
+  "last_run_at": "2026-12-26T09:08:59+08:00",
   "last_run_status": "ok",
-  "last_fully_covered_announcement_date": "2026-12-24",
+  "last_fully_covered_announcement_date": "2026-12-25",
   "backfill_pending": true,
   "categories": {
     "hep-ph": {
-      "last_fully_covered_announcement_date": "2026-12-24",
+      "last_fully_covered_announcement_date": "2026-12-25",
       "last_listing_counts": {
-        "new": 44,
-        "cross": 21,
-        "replace": 23,
-        "total": 88
+        "new": 27,
+        "cross": 14,
+        "replace": 25,
+        "total": 66
       }
     },
     "hep-ex": {
-      "last_fully_covered_announcement_date": "2026-12-24",
+      "last_fully_covered_announcement_date": "2026-12-25",
       "last_listing_counts": {
-        "new": 4,
-        "cross": 16,
+        "new": 0,
+        "cross": 9,
         "replace": 7,
-        "total": 27
+        "total": 16
       }
     },
     "hep-th": {
-      "last_fully_covered_announcement_date": "2026-12-24",
+      "last_fully_covered_announcement_date": "2026-12-25",
       "last_listing_counts": {
-        "new": 52,
-        "cross": 35,
-        "replace": 38,
-        "total": 125
+        "new": 49,
+        "cross": 31,
+        "replace": 34,
+        "total": 114
       }
     },
     "hep-lat": {
-      "last_fully_covered_announcement_date": "2026-12-24",
+      "last_fully_covered_announcement_date": "2026-12-25",
       "last_listing_counts": {
-        "new": 0,
+        "new": 4,
         "cross": 6,
         "replace": 4,
-        "total": 10
+        "total": 14
       }
     }
   },
-  "next_idea_number": 7,
+  "next_idea_number": 9,
   "candidate_ids": [
     "IDEA-001",
     "IDEA-002",
     "IDEA-003",
     "IDEA-004",
     "IDEA-005",
-    "IDEA-006"
+    "IDEA-006",
+    "IDEA-007",
+    "IDEA-008"
   ],
   "legacy_dedup_ids": [
     "2610.11088",
@@ -104,10 +106,30 @@
     "2612.30029",
     "2612.29834",
     "2612.37319",
-    "2612.37245"
+    "2612.37245",
+    "2612.40298",
+    "2612.40034",
+    "2612.41196",
+    "2612.40839",
+    "2612.41153",
+    "2612.41363",
+    "2612.41377",
+    "2612.41224",
+    "2612.40752",
+    "2612.40851",
+    "2612.40811",
+    "2612.40083",
+    "2612.40369",
+    "2607.18233",
+    "2609.38189",
+    "2612.37467",
+    "2610.21879",
+    "2512.10097",
+    "2611.01158",
+    "2612.13677"
   ],
   "unresolved_access_issues": [
     "2611.27704 HTML fulltext fetch failed twice via GHA bridge (metadata/abstract read via INSPIRE only)."
   ],
-  "notes": "Initialized standalone Antigravity tracking workspace. E:/IDEA追踪 and original research folders remain untouched. 2026-12-07 covered 2026-12-07 (IDEA-001, IDEA-002). 2026-12-08 covered 2026-12-08 (IDEA-003, IDEA-004). 2026-12-25 (Asia/Shanghai) run used GHA DNS fallback, fully covered 2026-12-24 /new (207 unique entries) and added IDEA-005 and IDEA-006; recent --days 5 covered titles for 2026-12-18/21/22/23 (flagged user's own FCC-ee ALP preprint 2612.30029 in legacy_dedup_ids). Gap 2026-12-09 through 2026-12-17 (7 announcement days) was outside recent --days 5 and remains uncovered (backfill_pending=true); 2026-12-18/21/22/23 were title-triaged only. Three complex arXiv API search queries failed transiently in GHA bridge and were covered by INSPIRE equivalents."
+  "notes": "Initialized standalone Antigravity tracking workspace. E:/IDEA追踪 and original research folders remain untouched. 2026-12-07 covered 2026-12-07 (IDEA-001, IDEA-002). 2026-12-08 covered 2026-12-08 (IDEA-003, IDEA-004). 2026-12-25 (Asia/Shanghai) run used GHA DNS fallback, fully covered 2026-12-24 /new (207 unique entries) and added IDEA-005 and IDEA-006; recent --days 5 covered titles for 2026-12-18/21/22/23 (flagged user's own FCC-ee ALP preprint 2612.30029 in legacy_dedup_ids). Gap 2026-12-09 through 2026-12-17 (7 announcement days) remains uncovered (backfill_pending=true). 2026-12-26 (Asia/Shanghai) run used GHA DNS fallback, fully covered 2026-12-25 /new (169 unique entries, errors=[]), read full untruncated HTML for 2612.40298v1, 2612.40034v1, 2612.41196v1, and 2612.40839v1, verified prior work via arXiv API & INSPIRE-HEP (plus partial HTML for 2512.10097v2, 2611.01158v1, 2612.13677v1), and added IDEA-007 (high) and IDEA-008 (medium). Zero new access issues."
 }
