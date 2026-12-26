@@ -96,4 +96,30 @@
 - **工具映射与边界**：`FeynRules`（$\phi, Z'_B, \nu_4$ UFO）+ `SPheno v4.0.7`（避开 $\le 4.0.6$ 标量圈 bug）+ `MadGraph+Pythia8+Delphes`（$W+0,1j, W\gamma$ 及电弱ino）+ `XGBoost`/相关矩阵 $\chi^2$ 轮廓拟合；`micrOMEGAs` 可选仅用于验证 pMSSM 丰度背景。工具不能自动解决：达 $10\,\mathrm{MeV}$ 绝对精度所需的 NNLO+N$^3$LL $p_T^W$ 与 EW 重求和、高堆叠 `Delphes` 粗糙的 $\mathrm{mET}$/假光子建模及介子/LEP 外部限制。
 - **否证条件与最小验证**：若加入相关系统误差后高 $u_T$ 对 $Z'_B$ 联合轮廓面积改善 $<20\%$，则停止 $W+j$ 子线；若 ML 较简单 2D 解析分箱提升 $<15\%$，则舍弃 ML。详见 [daily/2026-12-25.md](daily/2026-12-25.md)。
 
+### `IDEA-007`：多 TeV 缪子对撞机中 $h/H \to XX$ 中性长寿命粒子的 BIB 飞行时间窗口截断、有限宽度离壳效应与 1-DV / 2-DV 联合重建
 
+- **状态**：`待最小验证` | **首次记录**：`2026-12-26` | **类型**：`独立新课题` | **优先级**：`高`
+- **去重键**：`muc-higgs-heavy-higgs-neutral-llp-bib-timing-delay-offshell-1dv-2dv`
+- **来源论文**：[Long-lived particles from Higgs decays at multi-TeV muon colliders](https://arxiv.org/abs/2612.40298)（`arXiv:2612.40298v1`，Ye Lu, Ying-nan Mao, Kechen Wang；公告日 `2026-12-25`；全文状态：`HTML 全文已精读`）
+- **核心物理问题**：
+  - *问题*：在 $\sqrt{s}=3, 10\,\mathrm{TeV}$ 缪子对撞机 $WW$ 融合 $h/H\to XX$ 中性 LLP 搜寻中，IMCC 名义 BIB 击中时间窗（$-3\sigma_t < t_{\rm corr} < +5\sigma_t$）会多大程度截断慢速 TeV 级 $X$（$\Delta t_{\rm flight}$）与大角度位移产物（$\Delta t_{\rm geom}$）？叠加近阈值有限宽度 $\Gamma_H$/离壳干涉后，放宽时间窗并结合 1-DV/2-DV 与 $\Delta t_{\rm DV}$ 能否重构 $\beta_X$ 并打破 $(m_H, m_X, c\tau_X)$ 退化？
+  - *原文事实*：`2612.40298v1` 仅做零本底、$\mathrm{BR}_{\rm vis}=1$、$\epsilon_{\rm rec}=1$、$N_X^{\rm obs}=3$ 纯几何估计（未含 `Delphes`、BIB 时间窗或 1-DV/2-DV），给出 $h\to X(10)X(10)$ 最优 $\mathrm{BR}=4.11\times 10^{-6}$（3 TeV）/$3.00\times 10^{-7}$（10 TeV），以及 $H\to XX$ 的 Table 1 最优 $\mathcal{R}_{\min}$：$(0.8,0.175), (1.5,0.6), (2.5,1.0)\,\mathrm{TeV}$ 与 $(5,1.6), (7,2.6)\,\mathrm{TeV}$。原文在 Sec. 5 与 App. B.2 指出有限宽度、BIB 残余本底与 1-DV/2-DV 留待后续。
+  - *自主物理推断*：对照 `arXiv:2512.10097v2` 名义窗（Vertex `+150 ps`、IT/OT `+300 ps`），$H$ 静止系下 `2612.40298v1` 多数重 LLP 基准（如 `(1.5,0.6)`、`(2.5,1.0)`、`(5,1.6)`、`(7,2.6)` TeV）的 $\Delta t_{\rm flight}$ 在 $L=0.3\text{--}1.0\,\mathrm{m}$ 处已达 **`0.49–2.22 ns`**（近阈值达 `2.6–10.7 ns`）；且大角度位移产物 $\Delta t_{\rm geom}$ 在 $\psi=60^\circ\text{--}90^\circ$ 叠加 `0.30–2.05 ns`（注：$h\to X(10)X(10)$ 准直于 $\psi\sim 10^\circ$，受影响主要在大 $m_X$ 与重 $H$ 区）。
+  - *待验证假设*：(a) 计入实验室系 boost 后名义窗与 `1–5 ns` 放宽窗的真实存活率；(b) 基于 `2512.10097v2` BIB 占有率标度的 1-DV/2-DV 权衡；(c) 阈值离壳 $h^*/H^*$ 干涉修正与 ML/似然重构 $\beta_X$ 的净增益。
+- **有限查新与差异**：arXiv/INSPIRE 确认 `2512.10097v2` 仅研究带电亚稳态 $\tilde\tau$ 径迹（未研究中性 LLP 位移顶点或 $\Delta t_{\rm geom}$），其余 `2409.17243v2`/`2609.17530v1`/`2602.02308v2`/`2310.17406v2`/`2306.12480v2` 均不重叠（注：未查到重复不等于证明原创；原作者已预告探测器/1-DV vs 2-DV/有限宽度，须紧扣时间窗截断+延迟重建核心切入点）；与用户现有工作完全正交。
+- **工具映射与边界**：`FeynRules`（$h/H+X$ 宽共振 UFO）+ `MadGraph+Pythia8`（含离壳干涉与完整强子化）+ 独立 Python `MuColl_v1` 命中/飞行时间模块 + `XGBoost`/似然重构（对比 $(r_{\rm DV},\Delta t_{\rm DV})$ 简单基线）；`micrOMEGAs` 不适用。工具不能自动解决：标准 `Delphes` 无 `FLUKA+GEANT4` BIB 簇射与 `ACTS` 假顶点率，须借公开参数化作保守边界。
+- **否证条件与最小验证**：若含实验室 boost 后 `2612.40298v1` Table 1 基准在名义窗内存活率损失均 $<20\%$，则否证主假设；若 ML 较简单 $(r_{\rm DV},\Delta t_{\rm DV})$ 分箱提升 $<15\%$，则舍弃 ML。详见 [daily/2026-12-26.md](daily/2026-12-26.md)。
+
+### `IDEA-008`：双马约拉纳 Higgs 门户放热暗物质（`LZ230616`）中 `micrOMEGAs` 的非微扰失效审计：非对角耦合道 Yukawa Sommerfeld 增强与 $f_2$ 共振耗尽缺口
+
+- **状态**：`待最小验证` | **首次记录**：`2026-12-26` | **类型**：`独立新课题` | **优先级**：`中`
+- **去重键**：`two-majorana-higgs-portal-exothermic-dm-coupled-sommerfeld-f2-depletion`
+- **来源论文**：[Exothermic inelastic scattering in two-fermion Higgs-portal dark matter](https://arxiv.org/abs/2612.40034)（`arXiv:2612.40034v1`，Parsa Ghorbani；公告日 `2026-12-25`；全文状态：`HTML 全文已精读`）
+- **核心物理问题**：
+  - *问题*：在以微扰 `micrOMEGAs` 解释 `LZ230616`（`248 keV`）的双马约拉纳 Higgs 门户放热暗物质模型（`2612.40034v1`）中，重质量区（$m_1\simeq 500\text{--}926\,\mathrm{GeV}, m_s\simeq 65\text{--}115\,\mathrm{GeV}, y_{12}\simeq 1.0\text{--}1.42$）的非对角 Yukawa 参数已进入非微扰 Sommerfeld 区（$D\equiv \alpha_s m_1/m_s\simeq 1.30\text{--}1.90$，跨越首个 $s$ 波共振 $D_1\simeq 1.68$）；求解双通道耦合薛定谔方程与晚期转换 Boltzmann 方程后，共振增强的 $\chi_2\chi_2\to\chi_1\chi_1$ 是否会击穿 $f_2\simeq 0.47\text{--}0.50$ 平台、挖出耗尽缺口并改写 `926 GeV` 允许上限？
+  - *原文事实*：`2612.40034v1` 仅含非对角 Yukawa $-(s_\theta h+c_\theta s)y_{12}\bar\chi_1\chi_2$，用微扰 `micrOMEGAs` 得 61 个接受点（$m_1\in[66.1, 926.0]\,\mathrm{GeV}, \delta\in[246,780]\,\mathrm{keV}, f_2\in[0.466,0.50]$），`BP6–BP9` 为 $(500.4,107.8,1.045)$, $(829.0,91.35,1.354)$, $(843.3,65.51,1.362,f_2=0.4691)$, $(926.0,114.9,1.425)$；未包含任何 Sommerfeld、BSF 或热质量修正。
+  - *自主物理推断*：树级马约拉纳核算在 `BP8` 得 $s$ 波 $\langle\sigma v\rangle_{\rm thr}\simeq 1.2\times 10^{-22}\,\mathrm{cm^3/s}$，对应 $T_d\sim 4.6\text{--}6\,\mathrm{MeV}$ 完美复现 `f_2=0.4691`；在 $m_s\gg 2\delta$ 下 $|+\rangle$ 通道吸引 Yukawa 势得 `BP6–BP9` $D=0.403, 1.323, 1.900, 1.302$。单通道 RK4 初估（*待补 $2\delta$ 劈裂、$|+\rangle$ 投影、严格分波匹配、$m_s(T)$ 与 BSF*）得 $v=10^{-2}$ 处 `BP7/BP8/BP9` $S_0\simeq 63.7 / 220 / 57.0$，可能将 `BP8` 退耦压至 $T_d\lesssim 2\delta$ 而严重耗尽 $f_2$。
+  - *待验证假设*：(a) 严格双通道薛定谔方程下的真实 $f_2(m_1,m_s)$ 缺口深度与宽度；(b) $p$ 波 $S_1$ 对冻出 $y_{12}(m_1)$ 带的修正与 $D>1.68$ 束缚态效应；(c) FCC-ee $Zs$ 对 $m_s\in[65.5,114.9]\,\mathrm{GeV}$ 的互补覆盖。
+- **有限查新与差异**：`LZ230616` 极其拥挤（INSPIRE 命中 14–20 篇以上，含 `2611.01158`/`2612.13677`/`2609.15782`/`2610.06756` 等），故**绝不重造常规模型轮子**，仅锁定 `2612.40034v1`（INSPIRE 同类仅此 1 篇）中微扰 `micrOMEGAs` 的非微扰失效审计（注：未查到重复不等于证明原创）；与用户隐藏 $\mathrm{SU}(2)_D$ 实标量五重态完全不同模型，仅正交复用 Sommerfeld 技能。
+- **工具映射与边界**：`FeynRules` + `micrOMEGAs`（仅用于树级对账，**绝不**假定其自动算 Sommerfeld/BSF/非平衡转化）+ 独立 Python 双通道薛定谔与 Boltzmann 积分器（无需强行引入 ML）；辅助线可选 `MadGraph+Pythia8+Delphes` 核查 $Zs$。工具不能自动解决：双通道刚性共振数值、严格马约拉纳非相对论势与 $D>1.68$ 束缚态动力学。
+- **否证条件与最小验证**：若严格双通道薛定谔方程在全部 61 个接受点上使 $f_2$ 下降均 $<15\%$ 且 $y_{12}$ 位移 $<5\%$，则立即放弃。详见 [daily/2026-12-26.md](daily/2026-12-26.md)。
