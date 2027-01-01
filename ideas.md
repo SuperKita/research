@@ -166,3 +166,32 @@
 - **工具映射与边界**：`FeynRules`（CPV/CPC 对照 UFO）+ `micrOMEGAs`（合规基准丰度与 LZ 2025 核验）+ `MadGraph+Pythia8+Delphes (IDEA)`（`2l, 4l, 2l2j, 4l2j, 2l4j` + 完整 SM 本底 `WW, ZZ, Zh, WWZ`）+ `XGBoost`/轮廓似然（对比简单端点 cut-and-count 基线）。工具不能自动解决：原文未公开扫描点集，需自行以 `HiggsTools`+BFB/幺正性/$S,T,U$ 预筛，并谨慎校验喷注配对误归属与 $H_1^\pm W^{\mp*}$ 竞争分支。
 - **否证条件与最小验证**：若第 1 周无满足全约束且 $|f_{123}|\ge 0.03$ 的合规点则转至 `500 GeV` 或放弃；若含 SM 本底 `240+365 GeV` 无法以 $\ge 3\sigma$ 排斥 CPC-简并（$m_3\simeq m_4$）则否证主结论；若 ML 增益 $<15\%$ 则舍弃 ML。详见 [daily/2026-12-31.md](daily/2026-12-31.md)。
 
+### `IDEA-012`：10 TeV 缪子对撞机 Type-II Seesaw `|ΔL|=2` 通道的味分辨与 `τ_h` 找回、助推 $W_L$ 喷注子结构去污（排除 `2ℓ2τ` 伪装者）及三重态质量劈裂 `Δm` 边界审计
+
+- **状态**：`待最小验证` | **首次记录**：`2027-01-01` | **类型**：`独立新课题` | **优先级**：`高`
+- **去重键**：`muc-10tev-type2-seesaw-lnv-flavor-tau-wl-substructure-mass-splitting`
+- **来源论文**：[Lepton Number Violation in the Type-II Seesaw Model at a Muon Collider](https://arxiv.org/abs/2612.48922)（`arXiv:2612.48922v1`，K. S. Babu, Rahool Kumar Barman, Dorival Gonçalves；投稿日 `2026-12-30`，公告日 `2026-12-31`；全文状态：`HTML 全文已精读（57,876 字符，truncated: false）`）
+- **核心物理问题**：
+  - *问题*：在 $\sqrt{s}=10\,\mathrm{TeV}$、$10\,\mathrm{ab}^{-1}$ 缪子对撞机 $\mu^+\mu^-\to\delta^{++}\delta^{--}\to\ell^\pm\ell^{\prime\pm} W^\mp W^\mp$（强子 $W$ 衰变）中，联合 (i) 兼容 DESI 的层次 NO（$m_{\nu_1}\to 0$）/IO 与 Majorana 相位 $(\Phi_1,\Phi_2)$ 味分辨及单强子 $\tau_h$ 找回、(ii) 助推 $W_L$ 喷注质量/2-prong 子结构与 $m_{\rm had}\simeq m_{\rm recoil}$ 闭合去污（排除满足相同 $A_m=0$ 对角线的 `2ℓ2τ` 伪装者与 SM `2ℓ2W/4W`），及 (iii) 三重态质量劈裂 $\Delta m=m_{\delta^{++}}-m_{\delta^+}$ 级联边界审计，能否恢复轻中微子质量区灵敏度、在 `|ΔL|=2` 通道内区分 NO/IO 与相位，并划定 `4.8 TeV` 上限对 $\Delta m$ 的真实存活边界？
+  - *原文事实*：`2612.48922v1` 固定 $\Delta m=0$、NO、$m_{\nu_1}=0.05\,\mathrm{eV}$（$\sum m_\nu\simeq 0.17\,\mathrm{eV}$）、$\Phi_1=\Phi_2=0$，对 $ee+e\mu+\mu\mu$ 求和并丢弃 $\tau$；仅施加 $N_j\ge 2, m_{\rm had}>500\,\mathrm{GeV}, |A_m|<0.2$，给出 $v_\Delta=3\times 10^{-5}\,\mathrm{GeV}$ 下 `4.8 TeV` 95% CL 边界。原文承认 `ΔL=0` 伪装者 `2ℓ2τ` 与信号共享 $A_m=0$，且 `W` 助推张角 $\Delta R_{jj}\sim 0.06$、$\Gamma_{TT}/\Gamma_{LL}\simeq 8(m_W/m_\delta)^4$，但未使用 $m_J$、$\tau_{21}$ 或 $m_{\rm had}/m_{\rm recoil}$ 闭合。
+  - *自主物理推断*：Python 核算（近似 NuFit-6.0）显示层次 NO（$m_{\nu_1}=0.001\,\mathrm{eV},\ \sum m_\nu\simeq 0.060\,\mathrm{eV}$）下 $ee$ 从 `25.5%` 暴跌至 `0.7%`、`ee+eμ+μμ` 从 `63.3%` 降至 `38.1%`（$\Phi_2=\pi$ 时 `27.9%`），而 `eτ+μτ` 从 `2.0%` 升至 **`38.5%`**（$\Phi_2=\pi$ 时 **`58.9%`**）；在 `NO(0.001, Φ_2=π)` 下 `2/3/4/4.8 TeV` 的 `e/μ` 事例从 `304/168/47/3.0` 跌至 `134/74.0/20.7/1.3`，补入单 $\tau$ 理论上限达 `417/230/64.4/4.1`。借 `2408.00833v2` Eq. (11) 核算显示正劈裂仅需 **`Δm≃1.4–3.0 GeV`**（远小于 EWPT 的 `~40 GeV`）即可腰斩 $\sigma_{\rm LNV}$（`1.7–3.6 GeV` 降至 $1/4$），而负劈裂 $\Delta m<0$ 则通过 $\delta^+\delta^-/\delta^{++}\delta^-/\delta^0\chi_\Delta$ 级联增强 $\delta^{++}\delta^{--}$ 产率。
+  - *待验证假设*：(a) 晶胞角分辨涂抹下 $m_J,\tau_{21},m_{\rm had}/m_{\rm recoil}$ 压制 `2ℓ2τ` 与 SM 本底的真实效率；(b) 计入 $\tau_h$ 效率与假 $\tau$ 本底后的真实净增益；(c) $W_L W_L$ vs $W_T W_T$ 极化区分度与 $\Delta m<0$ 外推幅度。
+- **有限查新与差异**：arXiv/INSPIRE 确认 `2612.48922v1` 为目前唯一 10 TeV 缪子对撞机 Type-II LNV 论文；`2408.00833v2`（全文已读）已在 **LHC** 研究味比与 `Δm≠0` 并明确将 `τ` 末态留作展望；`2607.15356v1`（读前 60k 字符）为 `μ+μ+ 8j` 守恒轻子数信道（`2301.07274` 抓取失败未读全文）。与用户 ALP、隐藏 $\mathrm{SU}(2)_D$ 五重态及 `IDEA-001..011` 完全正交（注：未查到重复不等于证明原创）。
+- **工具映射与边界**：`FeynRules`（复用 `1912.08975` UFO，开启 $\lambda_{h\Delta 2}$ 与复 Yukawa）+ `MadGraph+Pythia8+Delphes`（缪子对撞机卡）+ `XGBoost`/分味轮廓似然（对比原文基线）；`micrOMEGAs` 不适用。工具不能自动解决：标准 `Delphes` 无晶胞级 `τ_21` 分辨率与 BIB 假 $\tau_h$ 污染（须做晶胞涂抹与保守效率扫描），$\Delta m<1\,\mathrm{GeV}$ 软 $\pi^\pm$ 不可用夸克级近似。
+- **否证条件与最小验证**：若保守晶胞涂抹下 `m_J+τ_21+m_had/m_recoil` 未能压制 `2ℓ2τ >5×` 或 SM 本底 `>3×` 则弃去子结构线；若计入效率后 `τ_h` 增益 $<20\%$ 则弃去 `τ_h` 线；若 ML 较矩形 cut 增益 $<15\%$ 则舍弃 ML。详见 [daily/2027-01-01.md](daily/2027-01-01.md)。
+
+### `IDEA-013`：FCC-ee 可见强子 ALP 味标记中 $a\to gg$ 假阳性对 $c_s/c_b$ 质量正比检验的污染审计与 $(c_b,c_c,c_s,c_{\tilde G})$ 四类联合解耦
+
+- **状态**：`待最小验证` | **首次记录**：`2027-01-01` | **类型**：`独立新课题` | **优先级**：`中`
+- **去重键**：`fccee-visible-alp-gg-mistag-ss-flavor-bias-cg-cs-joint-fit`
+- **来源论文**：[Flavour Signatures of Axion-like Particles at FCC-$ee$](https://arxiv.org/abs/2612.48773)（`arXiv:2612.48773v1`，Tisa Biswas；投稿日 `2026-12-30`，公告日 `2026-12-31`；全文状态：`HTML 全文已精读（152,016 字符，truncated: false）`）
+- **核心物理问题**：
+  - *问题*：在 FCC-ee 可见强子 ALP 频道（`94/163/240/365 GeV`，$a\to$ 双喷注/合并喷注）中，非零 $c_{\tilde G}$ 或导数基一圈 $\Delta c_{\tilde G}^{\rm eff}$ 诱导的共振伪装态 $a\to gg$ 会多大程度穿透仅用 SM `γqq̄` 训练的 `ss`-BDT 并扭曲 `c_s/c_b` 与 $n$（$g_q\propto m_q^n$）测定？添加显式 `a→gg` 第四标记类并跨质量/能量（利用 $\Gamma(gg)/\Gamma(ss)\propto m_a^2$）联合拟合 $(c_b,c_c,c_s,c_{\tilde G})$，能否破解 `(c_G~, c_s)` 简并？
+  - *原文事实*：`2612.48773v1` 全程固定 $c_{\tilde G}=0$，不含 `a→gg` 样本或第四类似然；Sec. II.2 忽略手征翻转一圈 $\Gamma(gg)<2\%$（并提及导数基 $100\,\mathrm{GeV}$ 处达 `16%`）；Table 3 显示 `240 GeV` 下 `P_s>0.5` 对 `s` 为 `53.7%`、对 `g` 错标 **`32.5%`**（`94 GeV` 为 `52.3%` vs **`55.3%`**）；Table 13 显示 `ss`-BDT 包含 `max(P_g)` 但未在 `a→gg` 共振信号上训练；Fig. 14 给出 `m_a=30 GeV, f_a=3 TeV` 处 `c_s/c_b<3.3` (`BP1`, `n>0.70`) / `<2.0` (`BP2`, `n>0.82`)。
+  - *自主物理推断*：Python 核算给出 $\Gamma(gg)/\Gamma(bb)=\frac{16}{3}(c_{\tilde G}/c_b)^2(m_a/m_b)^2$（`m_a=100, m̄_b=2.8 GeV` 时 `c_G~/c_b=0.00485≈α_s/(8π)` 复现原文 `16%`）。双喷注 `P_s>0.5` 裸效率 `ss=0.2884`、`gg=0.1056`，故即便手征翻转一圈 `2%` 也带来 `15.9×` 于真 `ss` 的裸假阳性；`m_a=30 GeV` 导数基一圈 `c_G~^eff/c_b=0.0047` 给出裸 `k_fake=12.35`（表观 `c_s/c_b=3.65, n=0.67`），即便假设原文 `max(P_g)` 额外压制 `5×` 仍有 `k_fake=2.47`（表观 `1.86, n=0.84`），而树级 `|c_G~/c_b|=0.0052–0.0094`（`f_a=3 TeV` 下 `1.7–3.1×10^-6 GeV^-1`）即触及 BP2/BP1 95% CL 边界。
+  - *待验证假设*：(a) 复现原文 `ss`-BDT 后实测 `a→gg` 穿透率是否确实高于 `1/30`；(b) 4 类 `(bb,cc,ss,gg)` 分类器在 `Pythia8` tune 误差下能否跨 `m_a=12–100 GeV` 解耦 `(c_G~, c_s)`；(c) 补核 LHC 低质量双喷注/$\gamma+j$ 对 `c_G~/f_a` 的真实上限。
+- **有限查新与差异**：arXiv/INSPIRE 未见针对 FCC-ee `b/c/s/g` 四类联合拟合与 `a→gg` 污染 `c_s` 审计的文献（`2612.16884v1` 为 mALm `Z→ff̄a`，`Meena et al. 2025` FCC Note 未读原文仅据 `[65]` 知其专注 `γa→γgg`）。**严格区分于**用户逃逸 ALP（`2612.30029v2`）与 `2509.17718`（$Z\to\gamma a$ 轻子+单光子），不违背任何去重规则（注：未查到重复不等于证明原创）。
+- **工具映射与边界**：`FeynRules`（含 `c_G~, c_b, c_c, c_s, c_W~, c_B~` 线性 ALP UFO）+ `MadGraph+Pythia8+Delphes (IDEA)` + 4 分类 `XGBoost` 与 4 参数轮廓似然（对比原文 3 类 BDT 基线）；`micrOMEGAs` 不适用。工具不能自动解决：需挂载公开 `IDEA` 味标记网络权重或透明代理参数化、核验不同强子化 tune 的 `s/g` 差异及 `94 GeV` QED ISR 辐射回退。
+- **否证条件与最小验证**：若复现原文 `ss`-BDT 后对 `a→gg` 额外压制 `>30×`（一圈 `k_fake<0.5`）则撤回“一圈污染危机”说法，转评估树级四耦合联合测定；若计入 tune 误差无法以 $\ge 2\sigma$ 分离 `c_G~/c_b=0.03` 与 `c_s/c_b=10` 则否证；若 ML 较矩形 `(P_s, P_g)` cut 增益 $<15\%$ 则舍弃 ML。详见 [daily/2027-01-01.md](daily/2027-01-01.md)。
+
+
