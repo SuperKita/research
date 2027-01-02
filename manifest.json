@@ -1,0 +1,110 @@
+{
+  "fetched_at_utc": "2027-01-02T07:08:26.608435+00:00",
+  "days_requested": 5,
+  "new_exit_code": 0,
+  "recent_exit_code": 0,
+  "new_per_category": {
+    "hep-ph": {
+      "status": "ok",
+      "url": "https://arxiv.org/list/hep-ph/new",
+      "announcement_date": "2027-01-01",
+      "announcement_header": "Showing new listings for Friday, 1 January 2027",
+      "counts": {
+        "new": 30,
+        "cross": 12,
+        "replace": 18,
+        "total": 60
+      }
+    },
+    "hep-ex": {
+      "status": "ok",
+      "url": "https://arxiv.org/list/hep-ex/new",
+      "announcement_date": "2027-01-01",
+      "announcement_header": "Showing new listings for Friday, 1 January 2027",
+      "counts": {
+        "new": 2,
+        "cross": 10,
+        "replace": 3,
+        "total": 15
+      }
+    },
+    "hep-th": {
+      "status": "ok",
+      "url": "https://arxiv.org/list/hep-th/new",
+      "announcement_date": "2027-01-01",
+      "announcement_header": "Showing new listings for Friday, 1 January 2027",
+      "counts": {
+        "new": 70,
+        "cross": 31,
+        "replace": 29,
+        "total": 130
+      }
+    },
+    "hep-lat": {
+      "status": "ok",
+      "url": "https://arxiv.org/list/hep-lat/new",
+      "announcement_date": "2027-01-01",
+      "announcement_header": "Showing new listings for Friday, 1 January 2027",
+      "counts": {
+        "new": 5,
+        "cross": 2,
+        "replace": 3,
+        "total": 10
+      }
+    }
+  },
+  "new_unique_count": 184,
+  "new_errors": [],
+  "recent_per_category": {
+    "hep-ph": {
+      "status": "ok",
+      "url": "https://arxiv.org/list/hep-ph/recent?skip=0&show=1000",
+      "dates_covered": [
+        "2027-01-01",
+        "2026-12-31",
+        "2026-12-30",
+        "2026-12-29",
+        "2026-12-25"
+      ],
+      "entry_count": 303
+    },
+    "hep-ex": {
+      "status": "ok",
+      "url": "https://arxiv.org/list/hep-ex/recent?skip=0&show=1000",
+      "dates_covered": [
+        "2027-01-01",
+        "2026-12-31",
+        "2026-12-30",
+        "2026-12-29",
+        "2026-12-25"
+      ],
+      "entry_count": 86
+    },
+    "hep-th": {
+      "status": "ok",
+      "url": "https://arxiv.org/list/hep-th/recent?skip=0&show=1000",
+      "dates_covered": [
+        "2027-01-01",
+        "2026-12-31",
+        "2026-12-30",
+        "2026-12-29",
+        "2026-12-25"
+      ],
+      "entry_count": 480
+    },
+    "hep-lat": {
+      "status": "ok",
+      "url": "https://arxiv.org/list/hep-lat/recent?skip=0&show=1000",
+      "dates_covered": [
+        "2027-01-01",
+        "2026-12-31",
+        "2026-12-30",
+        "2026-12-29",
+        "2026-12-25"
+      ],
+      "entry_count": 57
+    }
+  },
+  "recent_unique_count": 743,
+  "recent_errors": []
+}
