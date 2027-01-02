@@ -1,0 +1,148 @@
+{
+  "query": "all:\"same-sign\" AND all:\"muon collider\" AND (all:\"dark matter\" OR all:\"Majorana\" OR all:\"pseudo-Dirac\")",
+  "count": 9,
+  "results": [
+    {
+      "id": "2304.04483",
+      "id_with_version": "2304.04483v1",
+      "published": "2023-04-10",
+      "updated": "2023-04-10",
+      "primary_category": "hep-ph",
+      "title": "Searching for Majorana Neutrinos at a Same-Sign Muon Collider",
+      "authors": [
+        "Ruobing Jiang",
+        "Tianyi Yang",
+        "Sitian Qian",
+        "Yong Ban",
+        "Jingshu Li"
+      ],
+      "summary": "Majorana properties of neutrinos have long been a focus in the pursuit of possible new physics beyond the standard model, which has motivated lots of dedicated theoretical and experimental studies. A future same-sign muon collider is an ideal platform to search for Majorana neutrinos through the Lepton Number Violation process. Specifically, this t-channel kind of process is less kinematically suppressed and has a good advantage in probing Majorana neutrinos at high mass regions up to 10 TeV. In this paper, we perform a detailed fast Monte Carlo simulation study through examining three differe",
+      "abs_url": "https://arxiv.org/abs/2304.04483"
+    },
+    {
+      "id": "2510.18390",
+      "id_with_version": "2510.18390v2",
+      "published": "2025-10-21",
+      "updated": "2026-08-21",
+      "primary_category": "hep-ph",
+      "title": "Heavy Neutral Lepton at Same-Sign Muon Collider",
+      "authors": [
+        "Ryuichiro Kitano",
+        "Ian Low",
+        "Ryutaro Matsudo",
+        "Shohei Okawa",
+        "Subhojit Roy"
+      ],
+      "summary": "We explore the discovery potential of heavy neutral leptons (HNLs), motivated by models addressing the origin of neutrino masses, at the proposed high-energy same-sign muon collider known as $μ$TRISTAN. The study focuses on two complementary HNL-mediated signatures: (i) the lepton-flavor-violating (LFV) channel $μ^+μ^+ \\to W^+τ^+\\barν_μ$ and (ii) the lepton-number-violating (LNV) channel $μ^{+}μ^{+} \\to W^{+}W^{+}$. The LNV process is the muon analogue of inverse neutrinoless double beta decay and, if observed, would provide strong evidence for Majorana neutrinos, while the LFV process offers ",
+      "abs_url": "https://arxiv.org/abs/2510.18390"
+    },
+    {
+      "id": "2409.02721",
+      "id_with_version": "2409.02721v2",
+      "published": "2024-09-04",
+      "updated": "2025-03-11",
+      "primary_category": "hep-ph",
+      "title": "Muon collider probes of Majorana neutrino dipole moments and masses",
+      "authors": [
+        "Michele Frigerio",
+        "Natascia Vignaroli"
+      ],
+      "summary": "Majorana neutrinos may have transitional dipole moments, which violate lepton number as well as lepton flavour. We estimate the sensitivity of future colliders to the electron-muon neutrino dipole moment, $λ_{eμ}$, by considering same-sign dilepton final states. We find that hadron colliders, even the proposed FCC-hh, are sensitive only to $|λ_{eμ}|\\gtrsim 10^{-9}μ_B$ (with $μ_B$ the Bohr magneton), a value two-three orders of magnitude larger than current bounds from astrophysics and low-energy neutrino-scattering experiments. In the case of a future muon collider, we show that the sensitivit",
+      "abs_url": "https://arxiv.org/abs/2409.02721"
+    },
+    {
+      "id": "2506.06159",
+      "id_with_version": "2506.06159v2",
+      "published": "2025-06-06",
+      "updated": "2025-08-14",
+      "primary_category": "hep-ph",
+      "title": "Vector Boson Fusion Signatures of Superheavy Majorana Neutrinos at Muon Colliders",
+      "authors": [
+        "Parham Dehghani",
+        "Mariana Frank",
+        "Benjamin Fuks"
+      ],
+      "summary": "We investigate the sensitivity of future high-energy muon colliders to heavy Majorana neutrinos, considering both opposite-sign ($μ^+μ^-$) and same-sign ($μ^+μ^+$) collision modes. We focus on $μ^+μ^-$ colliders operating at centre-of-mass energies of 1, 3 and 10 TeV, as well as the proposed $μ$TRISTAN facility at 2 TeV, and we analyse the production of heavy neutrinos via vector boson fusion in the $t$-channel, a mechanism that becomes dominant in the multi-TeV regime. We evaluate its exclusion potential in terms of the heavy neutrino mass and the mixing of the heavy neutrino with its Standar",
+      "abs_url": "https://arxiv.org/abs/2506.06159"
+    },
+    {
+      "id": "2306.17368",
+      "id_with_version": "2306.17368v2",
+      "published": "2023-06-30",
+      "updated": "2023-09-04",
+      "primary_category": "hep-ph",
+      "title": "Searching for heavy neutral lepton and lepton number violation through VBS at high-energy muon colliders",
+      "authors": [
+        "Tong Li",
+        "Chang-Yuan Yao",
+        "Man Yuan"
+      ],
+      "summary": "High-energy muon collider can play as an emitter of electroweak gauge bosons and thus leads to substantial vector boson scattering (VBS) processes. In this work, we investigate the production of heavy neutral lepton (HNL) $N$ and lepton number violation (LNV) signature through VBS at high-energy muon colliders. VBS induces LNV processes $W^\\pm Z/γ\\to \\ell^\\pm N \\to \\ell^\\pm \\ell^\\pm W^\\mp\\to \\ell^\\pm \\ell^\\pm q\\bar{q}'$ with an on-shell HNL $N$ at $μ^+μ^-$ colliders. In analogy to neutrinoless double-beta decay with the HNL in t-channel, the LNV signature $W^+W^+\\to \\ell^+\\ell^+$ can also happ",
+      "abs_url": "https://arxiv.org/abs/2306.17368"
+    },
+    {
+      "id": "2411.15303",
+      "id_with_version": "2411.15303v1",
+      "published": "2024-11-22",
+      "updated": "2024-11-22",
+      "primary_category": "hep-ph",
+      "title": "Probing Lepton Number Violation at Same-Sign Lepton Colliders",
+      "authors": [
+        "Carlos Henrique de Lima",
+        "David McKeen",
+        "John N. Ng",
+        "Michael Shamma",
+        "Douglas Tuckler"
+      ],
+      "summary": "Same-sign lepton colliders offer a promising environment to probe lepton number violation. We study processes that change lepton number by two units in the context of Majorana heavy neutral leptons and neutrinophilic scalars at $μ$TRISTAN, a proposed same-sign muon collider. Our work shows that such colliders, with modest energy and luminosity requirements, can either reveal direct evidence of lepton number violation or significantly constrain unexplored regions of parameter space, especially in the case of a neutrinophilic scalar.",
+      "abs_url": "https://arxiv.org/abs/2411.15303"
+    },
+    {
+      "id": "2612.48922",
+      "id_with_version": "2612.48922v1",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "primary_category": "hep-ph",
+      "title": "Lepton Number Violation in the Type-II Seesaw Model at a Muon Collider",
+      "authors": [
+        "K. S. Babu",
+        "Rahool Kumar Barman",
+        "Dorival Gonçalves"
+      ],
+      "summary": "The observation of lepton number violation (LNV) by two units at colliders would provide compelling evidence for the Majorana nature of neutrinos. In the type-II seesaw model for neutrino mass generation, however, the four-lepton and four-$W$ channels that drive the current LHC searches for doubly charged scalars conserve lepton number. We investigate the prospects for probing LNV at a $\\sqrt{s}=10~\\mathrm{TeV}$ muon collider through the process $μ^+μ^-\\toδ^{++}δ^{--}\\to \\ell^\\pm\\ell^{\\prime\\pm}+\\mathrm{jets}$, where one scalar decays into same-sign leptons and the other into same-sign $W$ bos",
+      "abs_url": "https://arxiv.org/abs/2612.48922"
+    },
+    {
+      "id": "2409.16582",
+      "id_with_version": "2409.16582v1",
+      "published": "2024-09-25",
+      "updated": "2024-09-25",
+      "primary_category": "hep-ph",
+      "title": "Single Production of Doubly Charged Higgs at Muon Collider",
+      "authors": [
+        "Jie-Cheng Jia",
+        "Zhi-Long Han",
+        "Fei Huang",
+        "Yi Jin",
+        "Honglei Li"
+      ],
+      "summary": "In this paper, we study the single production of doubly charged Higgs $H^{\\pm\\pm}$ in the type-II seesaw at the high energy muon collider. Compared with the pair production channel $μ^+μ^-\\to H^{++} H^{--}$, the single production channel $μ^+μ^-\\to μ^\\mp\\ell^\\mp H^{\\pm\\pm}$ in principle could probe the mass region above the threshold $m_{H^{\\pm\\pm}}>\\sqrt{s}/2$. The single production channel depends on the Yukawa coupling $h$, which is related to the neutrino oscillation parameters. We show that the Majorana phases $φ_1$ and $φ_2$ have great impact on the individual cross section of the single",
+      "abs_url": "https://arxiv.org/abs/2409.16582"
+    },
+    {
+      "id": "2512.03302",
+      "id_with_version": "2512.03302v1",
+      "published": "2025-12-02",
+      "updated": "2025-12-02",
+      "primary_category": "hep-ph",
+      "title": "Lepton number violation from Higgs/$Z$ decays into a pair of right-handed neutrinos",
+      "authors": [
+        "Arindam Das",
+        "Takaaki Nomura",
+        "Kei Yagyu"
+      ],
+      "summary": "We explore signatures of Lepton Number Violation (LNV) from decays of the discovered Higgs ($h$) and Z bosons into a pair of Right-Handed Neutrinos (RHNs). Due to the Majorana nature of RHNs, the final state can be the same-sign dilepton plus jets leading to 2 units of LNV. As a simple but plausible scenario, we investigate such a signal in models with a new $U(1)_X$ gauge symmetry which naturally introduces three RHNs for gauge anomaly cancellation, and is spontaneously broken down by a vacuum expectation value of an isospin singlet scalar field ($φ$). In this scenario, $h$ and the Z boson ca",
+      "abs_url": "https://arxiv.org/abs/2512.03302"
+    }
+  ]
+}

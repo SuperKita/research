@@ -1,0 +1,5 @@
+{
+  "query": "all:\"color-octet\" AND all:\"scalar\" AND (all:\"triple\" OR all:\"six-jet\")",
+  "count": 0,
+  "results": []
+}

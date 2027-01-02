@@ -1,0 +1,73 @@
+{
+  "fetched_at_utc": "2027-01-02T01:07:57.691553+00:00",
+  "max_chars": 50000,
+  "max_results": 10,
+  "files": [
+    "paper_2412.10141.json",
+    "search_1.json",
+    "search_2.json",
+    "search_3.json",
+    "inspire_1.json",
+    "inspire_2.json",
+    "inspire_3.json"
+  ],
+  "papers": [
+    {
+      "id": "2412.10141",
+      "id_with_version": "2412.10141v2",
+      "file": "paper_2412.10141.json",
+      "status": "ok",
+      "fulltext_source": "arxiv_html",
+      "html_status": 200,
+      "total_chars": 36463,
+      "truncated": false
+    }
+  ],
+  "searches": [
+    {
+      "index": 1,
+      "query": "all:\"same-sign\" AND all:\"muon collider\" AND (all:\"dark matter\" OR all:\"Majorana\" OR all:\"pseudo-Dirac\")",
+      "file": "search_1.json",
+      "status": "ok",
+      "count": 9
+    },
+    {
+      "index": 2,
+      "query": "all:\"color-octet\" AND all:\"scalar\" AND (all:\"triple\" OR all:\"six-jet\")",
+      "file": "search_2.json",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "index": 3,
+      "query": "all:\"decuplet\" AND all:\"LHC\" AND all:\"scalar\"",
+      "file": "search_3.json",
+      "status": "ok",
+      "count": 2
+    }
+  ],
+  "inspires": [
+    {
+      "index": 1,
+      "query": "\"same-sign\" \"muon collider\" \"lepton portal\" OR \"slepton\"",
+      "file": "inspire_1.json",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "index": 2,
+      "query": "\"color-octet\" OR \"color octet\" \"triple production\"",
+      "file": "inspire_2.json",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "index": 3,
+      "query": "\"color decuplet\" scalar collider",
+      "file": "inspire_3.json",
+      "status": "ok",
+      "count": 0
+    }
+  ],
+  "errors": []
+}

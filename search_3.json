@@ -1,0 +1,33 @@
+{
+  "query": "all:\"decuplet\" AND all:\"LHC\" AND all:\"scalar\"",
+  "count": 2,
+  "results": [
+    {
+      "id": "1305.0790",
+      "id_with_version": "1305.0790v1",
+      "published": "2013-05-03",
+      "updated": "2013-05-03",
+      "primary_category": "hep-ph",
+      "title": "Supersymmetry after the Higgs discovery and its LHC phenomenology",
+      "authors": [
+        "Sho Iwamoto"
+      ],
+      "summary": "Under the minimal SUSY standard model (MSSM), the discrepancy in the muon g-2 suggests the SUSY particles are of order 100 GeV, which is also supported by discussions on the little hierarchy problem. However, the LHC experiments have found no scalar-quarks or gluinos in such mass range, and moreover, the Higgs boson mass of 126 GeV requires, within the MSSM framework, the scalar-top mass of order 1-10 TeV. This current status forces us to abandon the simplest supersymmetry-breaking frameworks of the CMSSM and the GMSB scenarios. The V-MSSM is investigated in this dissertation, which is propose",
+      "abs_url": "https://arxiv.org/abs/1305.0790"
+    },
+    {
+      "id": "2109.01261",
+      "id_with_version": "2109.01261v2",
+      "published": "2021-09-03",
+      "updated": "2021-11-30",
+      "primary_category": "hep-ph",
+      "title": "On long-lived electroweak-singlet coloured scalars",
+      "authors": [
+        "Christian T Preuss",
+        "German Valencia"
+      ],
+      "summary": "There has been much recent interest in long-lived massive particles at the LHC, understood as those with lifetimes between tens of micrometers and several meters. In this context we consider the possibility of long-lived electroweak singlet scalars charged under colour $\\mathrm{SU}(3)$ with masses near a TeV. The shortest lifetime of interest is already longer than typical hadronisation scales. These exotic new particles would therefore appear as colour singlet bound states of the new scalars with quarks and gluons and it is their colour charge that prevents them from decaying. In particular w",
+      "abs_url": "https://arxiv.org/abs/2109.01261"
+    }
+  ]
+}

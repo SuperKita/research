@@ -1,0 +1,157 @@
+{
+  "query": "\"color-octet\" OR \"color octet\" \"triple production\"",
+  "count": 10,
+  "results": [
+    {
+      "inspire_id": "3249097",
+      "inspire_url": "https://inspirehep.net/literature/3249097",
+      "arxiv_id": "2612.46424",
+      "abs_url": "https://arxiv.org/abs/2612.46424",
+      "earliest_date": "2026-12-29",
+      "citation_count": 0,
+      "title": "Color Randomization of {c-cbar} System by Strong Color Fields in Relativistic Heavy-Ion Collisions",
+      "authors": [
+        "Hattori, Koichi",
+        "Lee, Su Houng",
+        "Matsuda, Hidefumi",
+        "Park, In Woo"
+      ],
+      "abstract": "We consider a $c\\bar c$ pair propagating in the glasma medium produced in $pA$ collisions at $\\sqrt{s_{NN}}=5.02 \\mathrm{TeV}$ and examine the transition probabilities from a color-singlet state to a color-octet state through interaction with the medium. The density matrix of the pair is evolved to the second order in the Dyson series as an approximation for short times. The calculation shows that scattering off the background glasma fields induces a transition of the $c\\bar c$ pair from the col"
+    },
+    {
+      "inspire_id": "3248954",
+      "inspire_url": "https://inspirehep.net/literature/3248954",
+      "arxiv_id": "2612.45102",
+      "abs_url": "https://arxiv.org/abs/2612.45102",
+      "earliest_date": "2026-12-28",
+      "citation_count": 0,
+      "title": "Extraction of the unpolarized gluon TMD and shape functions from inclusive quarkonium production in hadronic collisions",
+      "authors": [
+        "Bacchetta, Alessandro",
+        "Flore, Carlo",
+        "Pisano, Cristian",
+        "Radici, Marco",
+        "Rossi, Lorenzo"
+      ],
+      "abstract": "We present the first simultaneous extraction of the unpolarized gluon transverse-momentum-dependent parton distribution (TMD) and of the color-octet TMD shape functions for the inclusive production of $J/ψ$ and $Υ(1S)$ mesons in hadron-hadron collisions. The analysis includes 115 data points at small transverse momentum from fixed-target and collider experiments, at center-of-mass energies ranging from 38.8~GeV to 13~TeV. The study is performed at the primed next-to-leading logarithmic accuracy "
+    },
+    {
+      "inspire_id": "3248768",
+      "inspire_url": "https://inspirehep.net/literature/3248768",
+      "arxiv_id": "2612.44016",
+      "abs_url": "https://arxiv.org/abs/2612.44016",
+      "earliest_date": "2026-12-27",
+      "citation_count": 0,
+      "title": "The Glu-Winos: Supersymmetric Strong-Weak Bi-adjoints in the MSSM and Dirac Gaugino Models",
+      "authors": [
+        "Carpenter, Linda M.",
+        "Schwind, Katherine",
+        "Murphy, Taylor"
+      ],
+      "abstract": "We introduce and implement the glu-wino. This is a chiral superfield in the (8,3,0) bi-adjoint representation of the SU(2)$_\\text{L}$ and SU(3)$_\\text{c}$ gauge groups. The new chiral field introduces three new color octet fermions, one is neutral and two charged. The model also introduces an extended octet scalar sector with 2 neutral and 4 charged color octet scalars. The glu-wino interacts with the SM SUSY fields through a supersoft-like superpotential operator. The operator induces a small m"
+    },
+    {
+      "inspire_id": "3248159",
+      "inspire_url": "https://inspirehep.net/literature/3248159",
+      "arxiv_id": "2612.41221",
+      "abs_url": "https://arxiv.org/abs/2612.41221",
+      "earliest_date": "2026-12-24",
+      "citation_count": 1,
+      "title": "Inclusive production of fully heavy $bc\\bar b\\bar c$ tetraquarks at the LHC",
+      "authors": [
+        "Feng, Feng",
+        "Huang, Yingsheng",
+        "Jia, Yu",
+        "Sang, Wen-Long",
+        "Zhang, Jia-Yue"
+      ],
+      "abstract": "We apply the nonrelativistic QCD (NRQCD) factorization approach to the inclusive hadroproduction of compact $S$-wave mixed-flavor fully-heavy tetraquarks $T_{bc\\bar b\\bar c}$ with $J^{PC}=0^{++},1^{++},1^{+-},2^{++}$. At lowest order in $α_s$ and in the heavy quark velocity expansion, we construct the complete basis of NRQCD production operators and compute the corresponding short-distance coefficients via a perturbative matching procedure. We find that production is strongly dominated by $\\math"
+    },
+    {
+      "inspire_id": "3242568",
+      "inspire_url": "https://inspirehep.net/literature/3242568",
+      "arxiv_id": "2612.21329",
+      "abs_url": "https://arxiv.org/abs/2612.21329",
+      "earliest_date": "2026-12-14",
+      "citation_count": 0,
+      "title": "Inclusive $η_c$ photoproduction as a probe of color-octet matrix elements",
+      "authors": [
+        "Feng, Qi-Ming",
+        "Qiao, Cong-Feng"
+      ],
+      "abstract": "Inclusive $η_c$ photoproduction in $ep$ collisions provides an independent test of color-octet matrix elements. We investigate this process at HERA, the EIC, and the EicC in nonrelativistic QCD, retaining terms through order $αα_s^3$ in photoproduction. The next-to-leading-order (NLO) QCD corrections substantially enhance resolved production, which dominates at small inelasticity $z$. In this region the color-singlet channel accounts for most of the rate at HERA and the EIC. We notice that the d"
+    },
+    {
+      "inspire_id": "3239530",
+      "inspire_url": "https://inspirehep.net/literature/3239530",
+      "arxiv_id": "2612.10654",
+      "abs_url": "https://arxiv.org/abs/2612.10654",
+      "earliest_date": "2026-12-07",
+      "citation_count": 0,
+      "title": "Activity around $J/ψ$ mesons as a probe of their production mechanism",
+      "authors": [
+        "Carcedo Salgado, Lidia",
+        "Santamarina Ríos, Cibrán",
+        "Van Hulse, Charlotte"
+      ],
+      "abstract": "In non-relativistic quantum chromodynamics (NRQCD), the hadronic activity around a quarkonium is expected to depend on its production mechanism, since a heavy-quark pair produced in a color-octet state must emit soft gluons to neutralize its color. The possibility to exploit this in order to characterize the production mechanism is studied at generator level for direct $J/ψ$ production in proton-proton collisions at $\\sqrt{s}=13$ TeV, using two samples generated at lowest order in NRQCD with HEL"
+    },
+    {
+      "inspire_id": "3239058",
+      "inspire_url": "https://inspirehep.net/literature/3239058",
+      "arxiv_id": "2612.08234",
+      "abs_url": "https://arxiv.org/abs/2612.08234",
+      "earliest_date": "2026-12-04",
+      "citation_count": 2,
+      "title": "Quarkonium in a hot quark-gluon plasma beyond the dipole limit: the QTRAJ-INF open-quantum-system code",
+      "authors": [
+        "Beraudo, Andrea",
+        "Escobedo, Miguel Ángel",
+        "Mtz-Vera, Jorge M.",
+        "Parotto, Paolo"
+      ],
+      "abstract": "An improved numerical implementation of the open-quantum-system theory (the QTRAJ-INF code) is developed and applied to describe the evolution of heavy quark-antiquark pairs inside a hot deconfined medium. The natural phenomenological application of the setup will be the study of quarkonium production in relativistic heavy-ion collisions. In analogy with QTRAJ 1.0, the problem is formulated in terms of a Lindblad equation. In QTRAJ-INF, medium effects enter through gauge-field thermal correlator"
+    },
+    {
+      "inspire_id": "3236160",
+      "inspire_url": "https://inspirehep.net/literature/3236160",
+      "arxiv_id": "2611.40677",
+      "abs_url": "https://arxiv.org/abs/2611.40677",
+      "earliest_date": "2026-12-01",
+      "citation_count": 0,
+      "title": "Non-singlet splitting function at small $x$: a missing two-gluon state in the infrared evolution equations",
+      "authors": [
+        "Minamiguchi, Josuke"
+      ],
+      "abstract": "The infrared evolution equations (IREE) resum the double logarithms at small $x$ for general numbers of colors and quark flavors. The conventional IREE give no leading logarithms (LL) for the part $P_{\\rm ns}^{\\rm sea}$ of the splitting function for the total valence distribution, the sum over flavors of the differences between quark and antiquark distributions. The three- and four-loop splitting functions, however, contain LL terms in $P_{\\rm ns}^{\\rm sea}$. The IREE extended by the symmetric c"
+    },
+    {
+      "inspire_id": "3236493",
+      "inspire_url": "https://inspirehep.net/literature/3236493",
+      "arxiv_id": "2612.02109",
+      "abs_url": "https://arxiv.org/abs/2612.02109",
+      "earliest_date": "2026-12-01",
+      "citation_count": 1,
+      "title": "Quarkonium in the Quark-Gluon Plasma",
+      "authors": [
+        "Akamatsu, Yukinao",
+        "Blaizot, Jean-Paul",
+        "Escobedo, Miguel Ángel"
+      ],
+      "abstract": "Quarkonium production and suppression in heavy-ion collisions provide important probes of the quark-gluon plasma (QGP). Understanding the in-medium evolution of quarkonium requires a description of its nonequilibrium quantum dynamics, where quantum coherence, color transitions, and dissipative interactions with the surrounding medium play essential roles. In recent years, the open quantum system framework has become an increasingly important tool for understanding quarkonium dynamics and interpr"
+    },
+    {
+      "inspire_id": "3235624",
+      "inspire_url": "https://inspirehep.net/literature/3235624",
+      "arxiv_id": "2611.39416",
+      "abs_url": "https://arxiv.org/abs/2611.39416",
+      "earliest_date": "2026-11-29",
+      "citation_count": 0,
+      "title": "Beyond the large-$N_c$ limit in small-$x$ heavy-quark pair production",
+      "authors": [
+        "Wang, Lei"
+      ],
+      "abstract": "Building on the massive-quark CGC Sudakov resummation of Marquet, Shi, and Xiao and the full-azimuthal LHCb numerical setup of Salazar, Schenke, and Zhao, we quantify finite-$N_c$ and color-correlated soft-gluon corrections to heavy-quark pair azimuthal correlations in forward p+Pb and e+Au collisions. For the small-$x$ target correlators, a Duhamel expansion of the exact $2\\times 2$ Gaussian evolution matrix yields closed-form coordinate-space kernels for both unpolarized and linearly polarized"
+    }
+  ]
+}
