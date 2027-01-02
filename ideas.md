@@ -194,4 +194,33 @@
 - **工具映射与边界**：`FeynRules`（含 `c_G~, c_b, c_c, c_s, c_W~, c_B~` 线性 ALP UFO）+ `MadGraph+Pythia8+Delphes (IDEA)` + 4 分类 `XGBoost` 与 4 参数轮廓似然（对比原文 3 类 BDT 基线）；`micrOMEGAs` 不适用。工具不能自动解决：需挂载公开 `IDEA` 味标记网络权重或透明代理参数化、核验不同强子化 tune 的 `s/g` 差异及 `94 GeV` QED ISR 辐射回退。
 - **否证条件与最小验证**：若复现原文 `ss`-BDT 后对 `a→gg` 额外压制 `>30×`（一圈 `k_fake<0.5`）则撤回“一圈污染危机”说法，转评估树级四耦合联合测定；若计入 tune 误差无法以 $\ge 2\sigma$ 分离 `c_G~/c_b=0.03` 与 `c_s/c_b=10` 则否证；若 ML 较矩形 `(P_s, P_g)` cut 增益 $<15\%$ 则舍弃 ML。详见 [daily/2027-01-01.md](daily/2027-01-01.md)。
 
+### `IDEA-014`：压缩质量热遗迹缪子门户暗物质在未来缪子对撞机上的互补解耦与暗 $U(1)$ 赝狄拉克检验：单光子 $\chi_1\chi_2\gamma$、软双缪子 $\eta^+\eta^-(\gamma)$ 与同号 $\mu^\pm\mu^\pm\to\eta^\pm\eta^\pm$ 零点
+
+- **状态**：`待最小验证` | **首次记录**：`2027-01-02` | **类型**：`独立新课题` | **优先级**：`高`
+- **去重键**：`muon-collider-compressed-muon-portal-pseudo-dirac-dm-soft-dimuon-same-sign`
+- **来源论文**：[High-energy xenon recoils from thermal Majorana dark matter in the muon portal](https://arxiv.org/abs/2612.50169)（`arXiv:2612.50169v1`，Da Huang, Jia-Jun Wu, Chao-Qiang Geng；投稿日 `2026-12-31`，公告日 `2027-01-01`；全文状态：`HTML 全文已精读（81,914 字符，truncated: false）`）
+- **核心物理问题**：
+  - *问题*：避开已拥挤的 `LZ230616` 直接探测重述（见 `IDEA-008`），针对 `2612.50169v1` 导出的紧凑热遗迹缪子门户切片（$m\in[0.5,5]\,\mathrm{TeV}$、$\Delta_\eta=m_\eta-m\in[0.7,14]\,\mathrm{GeV}$、$g\simeq 0.91\sqrt{m/1\,\mathrm{TeV}}$、单味右旋 $\eta^+$），在 `3/10 TeV` 缪子对撞机上联合单光子 $\mu^+\mu^-\to\chi_1\chi_2\gamma$（测 $m,g$）、$t$ 道主导的压缩软双缪子 $\mu^+\mu^-\to\eta^+\eta^-(\gamma)$（测 $\Delta_\eta$ 与审计 BIB/$p_T^\mu$ 阈值盲区）与同号 $\mu^\pm\mu^\pm\to\eta^\pm\eta^\pm$ 暗 $U(1)$ 零点判决（区分赝狄拉克 $\chi_{1,2}$ 与单 Majorana $\chi_1$），能否破解 $(m,\Delta_\eta,g)$ 退化并闭环检验热遗迹起源？
+  - *原文事实*：`2612.50169v1` 用 `LanHEP+micrOMEGAs`（含规范、$p$ 波与单独 $s$ 波 Coulomb 修正）固定 $h_1=g, h_2=ig$ 赝狄拉克对热遗迹耦合 $g\simeq 0.91\sqrt{m/1\,\mathrm{TeV}}$，结合双光子极化率与 IceCube 太阳中微子得允许隙 $\Delta_\eta\gtrsim 1.8\,\mathrm{GeV}$（$\le 1\,\mathrm{TeV}$）至 $\gtrsim 0.7\,\mathrm{GeV}$（$5\,\mathrm{TeV}$）。原文 Sec. IV.2 仅一句话提及 `2301.12524`，未做任何对撞机模拟或同号检验。
+  - *自主物理推断*：Python 树级验算确认 Eq. (13)/(14) 比值 `1.056`、Table 1 $\tau_{\chi_2}=0.869\,\mathrm{ms}$，且沿热遗迹线 $\eta^+\to\mu^+\chi_{1,2}$ 瞬发宽度仅依赖 $\Delta_\eta$（$\Gamma\simeq 6.4\times 10^{-5}\text{--}1.3\times 10^{-2}\,\mathrm{GeV}$, $c\tau\simeq 15\text{--}3100\,\mathrm{fm}$）。`10 TeV` 缪子对撞机下 `μ+μ-→χ1χ2` 达 `13.2–468.5 fb`（粗估辐射因子 `~5.4–6.6%`，尖锐端点 $E_\gamma^{\max}=4.2/3.2/0.95\,\mathrm{TeV}$ @ `2/3/4.5 TeV`），`t` 道 `η+η-`（`53.2–285.3 fb`）压倒纯 DY（`0.02–0.23 fb`）达 `230–3300×` 且软缪子 $E_\mu\in[0.22, 49]\,\mathrm{GeV}$ 敏感于 $\Delta_\eta$；同号 `μ+μ+→η+η+` 在赝狄拉克下压至 `10^-13–10^-11 fb`，单 Majorana（$g_M\simeq 0.971g$）达 `6.0–387.0 fb`（`10 TeV`）/`74.3–306.1 fb`（`3 TeV`）/`175.5 fb`（`2 TeV, 0.5 TeV`）。
+  - *待验证假设*：(a) 含内韧致辐射、`s-t` 干涉、QED ISR 与 SM 本底后 `(m, Δ_η, g)` 的真实 `95% CL` 精度；(b) 保守 `p_T^μ` 阈值与 BIB 下 `Δ_η≤2.2 GeV` 是否存在软缪子盲区；(c) `micrOMEGAs` 精确 `g_M(m)` 与 `χ1χ2γ vs χ1χ1γ` 形状差。
+- **有限查新与差异**：arXiv/INSPIRE 确认 `muon portal + muon collider`（0）、`same-sign + muon collider + lepton portal/slepton`（0）；`2301.12524v1`（读前 80k 字符）仅为单 Majorana `mono-X`（`BP3 Δ=2 GeV` `<2%` 遗迹）且无压缩 `η+η-(γ)` 软双缪子或同号检验；`2611.34438v1` 仅简述 LHC `m_S≳300 GeV`。与用户 ALP、隐藏 $\mathrm{SU}(2)_D$ 五重态、`IDEA-008` 及 `IDEA-012` 完全正交（注：未查到重复不等于证明原创）。
+- **工具映射与边界**：`FeynRules`（赝狄拉克与单 Majorana UFO）+ `micrOMEGAs`（仅核验 `g(m), g_M(m)` 与共湮灭，不假定算双光子极化率）+ `MadGraph+Pythia8+Delphes (Muon Collider)` + `XGBoost`/2D 轮廓似然（对比简单 `(E_γ, p_T^μ)` 基线）。工具不能自动解决：标准 `Delphes` 无低 `p_T^μ ∈ [0.5, 10] GeV` 区真实 BIB 假软缪子率与卷曲效率，须做参数化阈值压力测试。
+- **否证条件与最小验证**：若含 `νν̄γ` 与 BIB 后 `10 TeV` `χ1χ2γ` `95% CL` 未达 `m=3 TeV` 则降级；若 `p_T^μ>5 GeV` 下 `Δ_η≤2.2 GeV` 在 `m≥1.5 TeV` 均 `<2σ` 则诚实收窄为软缪子盲区审计；若 ML 较 2D 分箱增益 `<15%` 则舍弃 ML。详见 [daily/2027-01-02.md](daily/2027-01-02.md)。
+
+### `IDEA-015`：FCC-ee 信号无关奇异 Higgs 衰变搜索的系统误差破局：脱离 3% IP 校准脆弱点的 LLP 位移顶点解耦、`Z→νν̄` 渠道增益检验与无量纲子结构抗建模测试
+
+- **状态**：`待最小验证` | **首次记录**：`2027-01-02` | **类型**：`独立新课题` | **优先级**：`中`
+- **去重键**：`fccee-signal-agnostic-exotic-higgs-llp-dv-calibration-nunu-dimensionless`
+- **来源论文**：[Looking for the unexpected in Higgs decays: a signal-agnostic machine-learning search for exotic Higgs decays at FCC-ee](https://arxiv.org/abs/2612.50329)（`arXiv:2612.50329v1`，Rameswar Sahu；投稿日 `2026-12-31`，公告日 `2027-01-01`；全文状态：`HTML 全文已精读（147,513 字符，truncated: false）`；交叉方法参考：`2612.49300v1` HTML 全文已精读）
+- **核心物理问题**：
+  - *问题*：针对刚建立的 FCC-ee `Z(→ee,μμ)h` 信号无关搜索（`2612.50329v1`）暴露的三个定量脆弱点，能否联合 (i) 带符号/负侧 `d_0` 校准的中性指向位移顶点视图替代极脆弱的 `S_IP` 高斯尾，在 `K=1.05–1.10` 误标定下保持 `<2σ` 假阳性率并桥接 `cτ∈[0.05 mm, 1 m]` LLP 奇异 Higgs 衰变、(ii) 受 `2612.49300v1` 启发的无量纲（$d=0$）衰变结构视图与 $\tau$/轻子 ID，破解 `B3(4g, m_a=50)` 的 `L^{-0.19}` 系统误差天花板与 `B2(bb̄ττ)` 的 `9.7×` 泛化代价，及 (iii) 同协议检验原始产率高 `3.7×` 但无 `m_rec` 的 `Z→νν̄ h` 渠道究竟净增益还是被 `WW/ZZ/νν̄qq` 淹没？
+  - *原文事实*：`2612.50329v1`（`10.8 ab^-1`, `166,286` 事例）用 35 特征 `XGBoost` + DCTR `σ_mod` 得 16 基准 `3σ` 达标 `1.40×10^-3–1.13×10^-2`（中位泛化代价 `3.6×`），同时暴露：径迹 IP 分辨率仅劣化 `5%`（`K=1.05`）即致 `Z_cal=5.3`（容差 `~3.4%`）；默认 `Herwig 7.3.0` 致 `Z_cal=29.0`；`B3(50)` 达标恶化 `1.65×` 且标度降至 `L^{-0.19}`；`B2` 因无 `τ` ID 泛化代价 `9.7×`；原文排除 DV/LLP 与 `Z→νν̄`。`2612.49300v1` 在 ATLAS Record 80030 证实仅保留 `d=0` 无量纲输入将总系统误差 `26.3%→15.8%`（`R_50: 41.8→18.9`）。
+  - *自主物理推断*：计入 `Z→ℓℓ` `80.0%` 接受率，FCC-ee `240 GeV` 原始 `Z(→νν̄)h` 产率约为 `Z(→ee,μμ)h` 的 `3.71×`（`~434,592` vs `146,283`）；将显式中性指向 DV 视图与无量纲提示态结构视图置于 `multi-view` 校准下，可分别解耦 `K=1.05` 假尾与 `α_s^FSR`/`Herwig` 标度漂移。
+  - *待验证假设*：(a) 无量纲特征在干净 `e+e-` 环境下的信号保留率与 `Herwig`/`B3` 改善幅度；(b) `Z→νν̄` 在真实 `WW/ZZ/eνW/νν̄qq` 本底与 `σ_mod` 下的净 `3σ` 收益；(c) 参数化 DV 视图在 `K=1.05–1.10` 下的假阳性稳健性。
+- **有限查新与差异**：arXiv/INSPIRE 确认 `2612.50329v1` 为首篇 FCC-ee 奇异 Higgs 信号无关异常检测论文；`2412.10141v2`（全文已读）为专用 `Z(→ℓℓ)h→ss→4b` 双 DV 分析（`cτ∈[10 mm, 10 m]`，对 `<10 mm` 与非 `4b` 盲区）。*注意：Sahu 在 Sec. VIII 已提及 DV 与 `Z→νν̄/qq̄`，存在中等抢发风险*。与用户已有工作及 `IDEA-001..014` 完全正交（注：未查到重复不等于证明原创）。
+- **工具映射与边界**：`MadGraph/Pythia8`（可选 `Whizard`）+ `Delphes (IDEA)` + `XGBoost` 多视图 + DCTR + `split-conformal`/双变量高斯校准（对比 `2612.50329v1` 35 特征基线与 `2412.10141v2` 基线）；`micrOMEGAs` 不适用。工具不能自动解决：标准 `Delphes IDEA` 无 `ACTS/LCFIPlus` 次级顶点拟合与材料核相互作用假 DV，须参数化效率/假率压力测试，且须严格控制 `eνW/Bhabha` 有限 MC 权重方差 `σ_λ`。
+- **否证条件与最小验证**：若无量纲视图对 `B3(50)` 改善 `<15%` 或 `Herwig` `Z_cal` 降幅 `<50%` 且其他基准恶化 `>30%` 则否证消融线；若 `Z→νν̄` 相对 `Z→ℓℓ` `3σ` 未提升 `≥20%` 则否证 `νν̄` 扩展；若 `K=1.05` 下 DV 视图仍 `Z_cal>2.5` 则否证校准破局。详见 [daily/2027-01-02.md](daily/2027-01-02.md)。
+
+
 
